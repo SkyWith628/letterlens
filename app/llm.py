@@ -135,7 +135,7 @@ class AnthropicLLM:
         return self._parse(
             "You pull checkable facts out of a Korean official letter. Return every statement the reader "
             "must know to act: who sent it, each deadline, each amount, each required action, what happens if "
-            "they do nothing, and how to contact the office. One fact per statement. statement_ko must be "
+            "they do nothing, and how to contact the office. One fact per statement, and never return the same sentence twice: a line that gives a deadline and asks the reader to act by it is one deadline fact. statement_ko must be "
             "copied from the letter, trimmed only at sentence boundaries. Use ids f1, f2, ... "
             "Fill date (YYYY-MM-DD) only for deadlines and amount_krw only for amounts. "
             "Never add a fact that is not written in the letter.",
@@ -152,7 +152,9 @@ class AnthropicLLM:
             "verdict: supported if a passage clearly states the same rule; contradicted if a passage clearly "
             "states a different rule; not_found otherwise. When in doubt answer not_found. "
             "For supported or contradicted, set passage_id and set quote_ko to one or two sentences copied "
-            "character for character from that passage. Never paraphrase the quote.",
+            "character for character from that passage. Never paraphrase the quote. If the rule needs two "
+            "parts of the passage that are not next to each other (a sentence and one item of its list), copy "
+            "each part exactly and join them with ' … '.",
             f"<statement id=\"{fact.id}\" kind=\"{fact.kind}\">\n{fact.statement_ko}\n</statement>\n\n{listing}",
             Verification,
             max_tokens=1024,

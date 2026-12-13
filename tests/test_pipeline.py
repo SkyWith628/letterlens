@@ -64,6 +64,7 @@ class InventingLLM(FakeLLM):
 def test_invented_quote_is_downgraded_to_unverified(retriever, sample_text):
     plan = analyze(InventingLLM(), retriever, text=sample_text("health-insurance"), today=TODAY)
     assert all(s.status == "unverified" for s in plan.steps)
+    assert any(s.quote_rejected for s in plan.steps)
 
 
 def test_quote_match_ignores_whitespace_only():
@@ -72,6 +73,16 @@ def test_quote_match_ignores_whitespace_only():
     assert quote_is_verbatim("납부하지 않으면 연체금이 가산됩니다.", passage)
     assert not quote_is_verbatim("납부하지 않으면 과태료가 부과됩니다.", passage)
     assert not quote_is_verbatim("연체금", passage)  # too short to count as evidence
+
+
+def test_quote_may_join_separate_parts_only_if_each_part_is_in_the_source_in_order():
+    passage = Passage(
+        id="x#0", source_title="t", source_url="https://www.law.go.kr/x", checked_at="2026-12-13",
+        text="다음 각 호의 어느 하나에 해당하는 사람은 100만원 이하의 벌금에 처한다.\n1. 여권 휴대 의무를 위반한 사람\n2. 체류지 변경신고 의무를 위반한 사람",
+    )
+    assert quote_is_verbatim("100만원 이하의 벌금에 처한다. … 2. 체류지 변경신고 의무를 위반한 사람", passage)
+    assert not quote_is_verbatim("100만원 이하의 벌금에 처한다. … 3. 지어낸 항목을 위반한 사람", passage)
+    assert not quote_is_verbatim("2. 체류지 변경신고 의무를 위반한 사람 … 100만원 이하의 벌금에 처한다.", passage)
 
 
 def test_corpus_loader_skips_files_without_source_header():

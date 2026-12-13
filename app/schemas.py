@@ -89,6 +89,9 @@ class PlanStep(BaseModel):
     original_ko: str
     status: Literal["verified", "unverified", "conflict"]
     evidence: Optional[Evidence] = None
+    # True when the model claimed a source but its quote was not in that source, so the code
+    # refused the label. Shown in the evaluation, not in the app.
+    quote_rejected: bool = False
 
 
 class ActionPlan(BaseModel):

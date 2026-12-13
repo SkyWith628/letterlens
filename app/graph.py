@@ -51,6 +51,7 @@ class State(TypedDict, total=False):
     facts: LetterFacts
     passages: dict[str, list[Passage]]
     verifications: dict[str, Verification]
+    rejected: list[str]
     plan: ActionPlan
 
 
@@ -59,9 +60,24 @@ def _squash(text: str) -> str:
 
 
 def quote_is_verbatim(quote: str, passage: Passage) -> bool:
-    """True when the quote appears in the passage, ignoring whitespace differences only."""
-    squashed = _squash(quote)
-    return len(squashed) >= 8 and squashed in _squash(passage.text)
+    """True when the quote appears in the passage, ignoring whitespace differences only.
+
+    A quote may join parts that are not next to each other (a sentence and one item of its
+    list) with an ellipsis. Then every part must appear in the passage, in order.
+    """
+    parts = [_squash(part) for part in re.split(r"…|\.{3}|\(중략\)", quote)]
+    parts = [part for part in parts if part]
+    if sum(len(part) for part in parts) < 8:
+        return False
+    source, position = _squash(passage.text), 0
+    for part in parts:
+        if len(part) < 4:
+            return False
+        found = source.find(part, position)
+        if found < 0:
+            return False
+        position = found + len(part)
+    return True
 
 
 def build_graph(llm: LLM, retriever: Retriever):
@@ -77,7 +93,7 @@ def build_graph(llm: LLM, retriever: Retriever):
     def retrieve(state: State) -> State:
         return {
             "passages": {
-                fact.id: retriever.search(fact.statement_ko, k=3)
+                fact.id: retriever.search(fact.statement_ko, k=5)
                 for fact in state["facts"].facts
                 if fact.kind not in NOT_CHECKED
             }
@@ -85,6 +101,7 @@ def build_graph(llm: LLM, retriever: Retriever):
 
     def verify(state: State) -> State:
         results: dict[str, Verification] = {}
+        rejected: list[str] = []
         for fact in state["facts"].facts:
             candidates = state["passages"].get(fact.id, [])
             if not candidates:
@@ -98,8 +115,9 @@ def build_graph(llm: LLM, retriever: Retriever):
                 passage is None or not verdict.quote_ko or not quote_is_verbatim(verdict.quote_ko, passage)
             ):
                 verdict = Verification(fact_id=fact.id, verdict="not_found")
+                rejected.append(fact.id)
             results[fact.id] = verdict
-        return {"verifications": results}
+        return {"verifications": results, "rejected": rejected}
 
     def plan(state: State) -> State:
         facts, verifications = state["facts"], state["verifications"]
@@ -127,6 +145,7 @@ def build_graph(llm: LLM, retriever: Retriever):
                     text=text,
                     original_ko=fact.statement_ko,
                     status=status,
+                    quote_rejected=fact.id in state.get("rejected", []),
                     evidence=evidence,
                 )
             )

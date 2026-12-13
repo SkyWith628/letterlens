@@ -17,7 +17,7 @@ Rules
 - Files without the header (like this one) are ignored by the loader.
 
 What is here now (checked 2026-12-13, all from law.go.kr, the National Law Information Center)
-- Immigration Act: articles 17, 25, 31, 35, 36, 46, 94, 98, 100, 102, and article 72 of its enforcement rule (fees)
+- Immigration Act: articles 17, 25, 31, 33, 35, 36, 46, 94, 98, 100, 102, and article 72 of its enforcement rule (fees)
 - National Health Insurance Act: articles 78, 80, 81, 109
 - Act on the Regulation of Violations of Public Order: articles 16, 18, 20, 24, and article 5 of its enforcement decree
 

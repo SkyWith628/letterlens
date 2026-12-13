@@ -69,6 +69,7 @@ def main() -> None:
                     {
                         "kind": s.kind,
                         "status": s.status,
+                        "quote_rejected": s.quote_rejected,
                         "statement_ko": s.original_ko,
                         "source": s.evidence.source_title if s.evidence else None,
                         "quote_ko": s.evidence.quote_ko if s.evidence else None,
@@ -93,6 +94,8 @@ def main() -> None:
     print("verified by kind: " + ", ".join(f"{k} {v[0]}/{v[1]}" for k, v in sorted(by_kind.items())))
     rule = [sum(v[i] for k, v in by_kind.items() if k in RULE_KINDS) for i in (0, 1)]
     print(f"rule statements verified: {rule[0]}/{rule[1]}")
+    refused = sum(s["quote_rejected"] for letter in report for s in letter["steps"])
+    print(f"model quotes refused by the code check: {refused}")
     RESULTS_DIR.mkdir(exist_ok=True)
     out = RESULTS_DIR / f"{llm.mode}.json"
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
