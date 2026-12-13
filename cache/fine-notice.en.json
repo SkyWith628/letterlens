@@ -3,7 +3,7 @@
   "doc_type": "fine",
   "issuer": "인천출입국·외국인청",
   "title_ko": "과태료 부과 사전통지서",
-  "summary": "This is a advance notice (과태료 부과 사전통지서, 'notice of intended fine') from the 인천출입국·외국인청 (Incheon Immigration Office) saying you may be fined 100,000 won for not reporting a change to your foreigner registration. The most important thing to do is to act by 2027. 1. 8., the date by which you can submit your opinion or take the voluntary-payment option described below.",
+  "summary": "This is a prior notice of an administrative fine (과태료 부과 사전통지서) from 인천출입국·외국인청 (Incheon Immigration Office) about a late change report after a passport was reissued. The most important thing is that you can submit your opinion by 2027. 1. 8., so decide what you want to do before that date.",
   "deadline": "2027-01-08",
   "days_left": 26,
   "amount_krw": 100000,
@@ -11,7 +11,7 @@
     {
       "fact_id": "f1",
       "kind": "issuer",
-      "text": "The letter was issued by the head of the 인천출입국·외국인청 (Incheon Immigration Office). This is the office that decides on the fine.",
+      "text": "The letter comes from the head of 인천출입국·외국인청 (Incheon Immigration Office).",
       "original_ko": "인천출입국·외국인청장",
       "status": "unverified",
       "evidence": null,
@@ -20,7 +20,7 @@
     {
       "fact_id": "f2",
       "kind": "other",
-      "text": "The letter says the violation is failing to report a change to your foreigner registration details: your passport was reissued and the change was not reported within 15 days. The law agrees with this: a registered foreigner must report a change in passport number, issue date or validity period within 15 days to the immigration office responsible for their place of residence.",
+      "text": "The letter says you broke the duty to report a change to your foreigner registration details: after your passport was reissued, the change was not reported within 15 days. The law agrees that a registered foreigner must report a change in passport number, issue date or validity period within 15 days to the immigration office that covers where you live.",
       "original_ko": "위반내용: 외국인등록사항 변경신고 의무 위반 (여권 재발급 후 15일 이내 미신고)",
       "status": "verified",
       "evidence": {
@@ -28,14 +28,14 @@
         "source_url": "https://www.law.go.kr/법령/출입국관리법",
         "checked_at": "2026-12-13",
         "quote_ko": "제31조에 따라 등록을 한 외국인은 다음 각 호의 어느 하나에 해당하는 사항이 변경되었을 때에는 대통령령으로 정하는 바에 따라 15일 이내에 체류지 관할 지방출입국ㆍ외국인관서의 장에게 외국인등록사항 변경신고를 하여야 한다. … 2. 여권의 번호, 발급일자 및 유효기간",
-        "quote_translation": "A foreigner who has registered under Article 31 must, when any of the following matters changes, report the change in foreigner registration details within 15 days, as set by Presidential Decree, to the head of the local immigration office with jurisdiction over the place of residence. … 2. Passport number, date of issue and period of validity"
+        "quote_translation": "A foreigner who has registered under Article 31 must, when any of the following matters changes, report the change in foreigner registration details within 15 days to the head of the local immigration office with jurisdiction over his or her place of stay, as prescribed by Presidential Decree. … 2. Passport number, date of issue and period of validity"
       },
       "quote_rejected": false
     },
     {
       "fact_id": "f3",
       "kind": "amount",
-      "text": "The fine stated in the letter is 100,000원 (100,000 won).",
+      "text": "The fine stated in the letter is 100,000원.",
       "original_ko": "과태료 금액: 100,000원",
       "status": "unverified",
       "evidence": null,
@@ -44,7 +44,7 @@
     {
       "fact_id": "f4",
       "kind": "deadline",
-      "text": "You can submit your opinion until 2027. 1. 8. The law agrees that a person concerned may state their opinion or submit materials to the administrative agency within the opinion deadline.",
+      "text": "The letter says you may submit your opinion until 2027. 1. 8. The law agrees that a party may state an opinion or submit needed materials to the administrative agency within the opinion deadline. If you disagree or have something to explain, do it by this date.",
       "original_ko": "의견제출 기한: 2027. 1. 8. 까지 의견을 제출할 수 있습니다.",
       "status": "verified",
       "evidence": {
@@ -52,14 +52,14 @@
         "source_url": "https://www.law.go.kr/법령/질서위반행위규제법",
         "checked_at": "2026-12-13",
         "quote_ko": "② 당사자는 의견 제출 기한 이내에 대통령령으로 정하는 방법에 따라 행정청에 의견을 진술하거나 필요한 자료를 제출할 수 있다.",
-        "quote_translation": "② The party concerned may, within the opinion submission deadline, state an opinion to the administrative agency or submit necessary materials by the method set by Presidential Decree."
+        "quote_translation": "② A party may, within the opinion submission deadline, state an opinion to the administrative agency or submit necessary materials by the method prescribed by Presidential Decree."
       },
       "quote_rejected": false
     },
     {
       "fact_id": "f5",
       "kind": "action",
-      "text": "The letter says that if you pay voluntarily within the opinion deadline, the fine can be reduced by 20 percent. The law agrees that the reduction for voluntary payment can be up to 20 percent of the fine.",
+      "text": "The letter says that if you pay voluntarily within the opinion deadline, the fine can be reduced by 20 percent. The law agrees that the reduction for voluntary payment is within 20 percent of the fine to be imposed.",
       "original_ko": "의견제출 기한 내에 자진 납부하면 과태료의 20퍼센트를 감경받을 수 있습니다.",
       "status": "verified",
       "evidence": {
@@ -67,30 +67,36 @@
         "source_url": "https://www.law.go.kr/법령/질서위반행위규제법시행령",
         "checked_at": "2026-12-13",
         "quote_ko": "법 제18조제1항에 따라 자진납부하는 경우 감경할 수 있는 금액은 부과될 과태료의 100분의 20의 범위 이내로 한다.",
-        "quote_translation": "The amount that may be reduced when paying voluntarily under Article 18, paragraph 1 of the Act shall be within the range of 20 percent of the fine to be imposed."
+        "quote_translation": "The amount that may be reduced when paying voluntarily under Article 18(1) of the Act shall be within 20/100 of the fine to be imposed."
       },
       "quote_rejected": false
     },
     {
       "fact_id": "f6",
       "kind": "consequence",
-      "text": "The letter says that if you do not pay by the deadline, an additional charge (가산금) will be added, and if the fine remains unpaid it may be collected by force.",
+      "text": "The letter says that if you do not pay by the deadline, an added charge (가산금) will be imposed and compulsory collection may follow if you stay unpaid. The law agrees that an added charge of 3 percent of the unpaid fine is collected from the day after the payment deadline passes.",
       "original_ko": "기한 내 납부하지 않으면 가산금이 부과되고 체납 시 강제징수될 수 있습니다.",
-      "status": "unverified",
-      "evidence": null,
-      "quote_rejected": true
+      "status": "verified",
+      "evidence": {
+        "source_title": "질서위반행위규제법 제24조(가산금 징수 및 체납처분 등)",
+        "source_url": "https://www.law.go.kr/법령/질서위반행위규제법",
+        "checked_at": "2026-12-13",
+        "quote_ko": "행정청은 당사자가 납부기한까지 과태료를 납부하지 아니한 때에는 납부기한을 경과한 날부터 체납된 과태료에 대하여 100분의 3에 상당하는 가산금을 징수한다.",
+        "quote_translation": "If a party has not paid the fine by the payment deadline, the administrative agency shall collect an added charge equal to 3/100 of the unpaid fine from the day the payment deadline has passed."
+      },
+      "quote_rejected": false
     },
     {
       "fact_id": "f7",
       "kind": "contact",
-      "text": "For questions, contact the 인천출입국·외국인청 (Incheon Immigration Office) at ☎ 1345.",
+      "text": "For questions, call 인천출입국·외국인청 (Incheon Immigration Office) at ☎ 1345.",
       "original_ko": "문의: 인천출입국·외국인청 ☎ 1345",
       "status": "unverified",
       "evidence": null,
       "quote_rejected": false
     }
   ],
-  "verified_count": 3,
+  "verified_count": 4,
   "total_count": 5,
   "mode": "live",
   "disclaimer": "LetterLens explains letters. It is not legal advice and it can be wrong. Steps marked 'Not verified' were not found in the official pages we checked: confirm them with the office that sent the letter, or call the Immigration Contact Center at 1345 (multilingual).",
