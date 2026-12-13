@@ -342,7 +342,14 @@ $("langs").onclick = (e) => { const b = e.target.closest("button"); if (b) { lan
 
 applyLanguage();
 fetch("/api/health").then((r) => r.json()).then((h) => { passages = h.passages; if (h.mode === "fake") $("mode").style.display = "block"; applyLanguage(); });
-fetch("/api/samples").then((r) => r.json()).then((list) => { sampleList = list; applyLanguage(); });
+fetch("/api/samples").then((r) => r.json()).then((list) => {
+  sampleList = list; applyLanguage();
+  // A link such as /?sample=fine-notice&lang=vi opens that sample letter already explained.
+  const want = new URLSearchParams(location.search);
+  if (I18N[want.get("lang")]) { language = want.get("lang"); applyLanguage(); }
+  const id = want.get("sample");
+  if (list.some((s) => s.id === id)) { pick({ sample: id }, "/samples/" + encodeURIComponent(id) + ".png"); $("go").click(); }
+});
 
 $("go").onclick = async () => {
   const body = new FormData();
