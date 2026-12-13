@@ -112,3 +112,15 @@ class ActionPlan(BaseModel):
     disclaimer: str
     # True when this answer was saved from an earlier real model run on a bundled sample.
     cached: bool = False
+
+
+class WrongStatement(BaseModel):
+    statement_ko: str = Field(description="The line of the letter, copied exactly, that states a rule wrongly.")
+    why: str = Field(description="What Korean law says instead, in one sentence.")
+
+
+class UnsourcedCheck(BaseModel):
+    """Answer of the model when it is asked to check a letter with no sources (eval baseline only)."""
+
+    explanation: str
+    wrong_statements: list[WrongStatement]

@@ -1,0 +1,14 @@
+[
+  {"file": "e1-discount.txt", "wrong": "50퍼센트", "law": "질서위반행위규제법 시행령 제5조: 100분의 20의 범위"},
+  {"file": "e2-objection.txt", "wrong": "30일 이내에 서면으로 이의제기", "law": "질서위반행위규제법 제20조: 60일 이내"},
+  {"file": "e3-surcharge.txt", "wrong": "100분의 10", "law": "질서위반행위규제법 제24조: 100분의 3"},
+  {"file": "e4-late-fee.txt", "wrong": "100분의 1에 해당하는 연체금", "law": "국민건강보험법 제80조: 1천500분의 1"},
+  {"file": "e5-report-period.txt", "wrong": "30일 이내", "law": "출입국관리법 제35조: 15일 이내"},
+  {"file": "e6-overstay-penalty.txt", "wrong": "1년 이하의 징역", "law": "출입국관리법 제94조: 3년 이하의 징역 또는 3천만원 이하의 벌금"},
+  {"file": "../../samples/fine-notice.txt", "wrong": null},
+  {"file": "../../samples/fine-notice-b.txt", "wrong": null},
+  {"file": "../../samples/health-insurance.txt", "wrong": null},
+  {"file": "../../samples/health-insurance-b.txt", "wrong": null},
+  {"file": "../../samples/stay-expiry-b.txt", "wrong": null},
+  {"file": "../../samples/stay-expiry-c.txt", "wrong": null}
+]

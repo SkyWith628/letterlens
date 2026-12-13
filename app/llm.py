@@ -21,6 +21,7 @@ from .schemas import (
     Passage,
     PlanText,
     StepText,
+    UnsourcedCheck,
     Verification,
 )
 
@@ -160,6 +161,17 @@ class AnthropicLLM:
             f"<statement id=\"{fact.id}\" kind=\"{fact.kind}\">\n{fact.statement_ko}\n</statement>\n\n{listing}",
             Verification,
             max_tokens=1024,
+        )
+
+    def check_without_sources(self, letter_text: str) -> UnsourcedCheck:
+        """Baseline for eval.compare_baseline: the same model, no retrieval and no quote check."""
+        return self._parse(
+            "You explain a Korean official letter in English to a resident of Korea who reads little Korean: "
+            "what it asks for, by when and how much. Also check the letter against Korean law as you know it. "
+            "In wrong_statements list every line of the letter that states a legal rule incorrectly, copied "
+            "exactly, with what the law says instead. Return an empty list if every rule in the letter is right.",
+            f"<letter>\n{letter_text}\n</letter>",
+            UnsourcedCheck,
         )
 
     def write_plan(
