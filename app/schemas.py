@@ -110,3 +110,5 @@ class ActionPlan(BaseModel):
     total_count: int
     mode: Literal["live", "fake"]
     disclaimer: str
+    # True when this answer was saved from an earlier real model run on a bundled sample.
+    cached: bool = False

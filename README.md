@@ -47,6 +47,17 @@ uvicorn app.main:app --reload
 Open http://127.0.0.1:8000. Without a key (or with `LETTERLENS_FAKE=1`) the app runs in demo mode:
 the bundled sample letters and pasted text work through a rule-based pipeline, with no translation.
 
+Deploy (any host that runs a container; the port defaults to 7860 for Hugging Face Spaces):
+
+```bash
+python -m eval.build_cache    # once, with a key: saves real answers for the 3 sample letters x 3 languages
+docker build -t letterlens . && docker run -p 7860:7860 -e ANTHROPIC_API_KEY letterlens
+```
+
+Sample letters are answered from the saved files in `cache/`, so they cost nothing. New letters
+call the model, up to `LETTERLENS_DAILY_LIMIT` a day (default 200); after that the app says so and
+the samples keep working. Without a key the container still runs in demo mode.
+
 Tests and evaluation:
 
 ```bash

@@ -106,6 +106,7 @@ let sampleList = [];
 
 const I18N = {
   en: {
+    saved: "Saved answer from a real model run on this sample letter.",
     tagline: "Got a letter in Korean? Take a photo. See what to do, by when, and where the rule is written.",
     demo: "Demo mode: no AI model is attached. Sample letters and pasted text work; steps are not translated.",
     lang: "Explain it in", pick: "Take or choose a photo of the letter", hint: "PNG or JPEG, up to 8 MB. The photo is not stored.",
@@ -123,6 +124,7 @@ const I18N = {
     failed: "Something went wrong. Please try again.",
   },
   vi: {
+    saved: "Kết quả đã lưu từ một lần chạy mô hình thật trên thư mẫu này.",
     tagline: "Nhận được thư tiếng Hàn? Hãy chụp ảnh. Xem cần làm gì, trước ngày nào, và quy định được ghi ở đâu.",
     demo: "Chế độ thử: chưa kết nối mô hình AI. Chỉ dùng được thư mẫu và văn bản dán vào; nội dung chưa được dịch.",
     lang: "Giải thích bằng", pick: "Chụp hoặc chọn ảnh lá thư", hint: "PNG hoặc JPEG, tối đa 8 MB. Ảnh không được lưu lại.",
@@ -140,6 +142,7 @@ const I18N = {
     failed: "Đã xảy ra lỗi. Vui lòng thử lại.",
   },
   zh: {
+    saved: "这是此前用真实模型分析该样本信件后保存的结果。",
     tagline: "收到韩文信件？拍张照片，就能知道该做什么、截止日期，以及规定写在哪里。",
     demo: "演示模式：未连接 AI 模型。只能使用样本信件和粘贴的文本，内容不会被翻译。",
     lang: "解释语言", pick: "拍摄或选择信件照片", hint: "PNG 或 JPEG，最大 8 MB。照片不会被保存。",
@@ -281,6 +284,7 @@ function render(plan, scroll) {
 
   const rules = plan.steps.filter((s) => ["verified", "unverified", "conflict"].includes(label(s)));
   $("meter").textContent = T.meter(rules.filter((s) => s.status === "verified").length, rules.length);
+  if (plan.cached) $("meter").textContent += " · " + T.saved;
   const conflict = plan.steps.some((s) => s.status === "conflict");
   $("alert").hidden = !conflict; $("alert").textContent = T.alert;
 
