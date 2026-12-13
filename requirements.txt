@@ -2,6 +2,14 @@ fastapi>=0.115
 uvicorn[standard]>=0.30
 python-multipart>=0.0.9
 pydantic>=2.7
-langgraph>=1.0
-anthropic>=2.0
+anthropic>=2.20,<3
 rank-bm25>=0.2.2
+# Windows ships no time zone database; zoneinfo needs this for Asia/Seoul.
+tzdata>=2024.1
+# Pinned on purpose. Newer langgraph-sdk / langsmith releases depend on a native JSON
+# library whose DLL was blocked by Windows application control on a test machine.
+# This set installs and runs on Windows, macOS and Linux.
+langgraph==1.3.1
+langgraph-sdk==0.4.15
+langchain-core==1.9.3
+langsmith==0.16.10

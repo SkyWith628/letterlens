@@ -135,6 +135,7 @@ $("go").onclick = async () => {
   }
 };
 
+const PLAIN = new Set(["issuer", "contact"]); // read off the letter, nothing to verify
 const BADGE = { verified: "✓ Verified", unverified: "Not verified", conflict: "Conflicts with official page" };
 
 function render(plan) {
@@ -156,7 +157,7 @@ function render(plan) {
   for (const s of plan.steps) {
     const card = el("div", "step");
     const top = el("div", "top"); top.append(el("div", null, s.text));
-    if (s.kind !== "contact") top.append(el("span", "badge " + s.status, BADGE[s.status]));
+    if (!PLAIN.has(s.kind)) top.append(el("span", "badge " + s.status, BADGE[s.status]));
     card.append(top);
     if (!s.text.includes(s.original_ko)) card.append(el("div", "ko", s.original_ko));
     if (s.evidence) {
@@ -170,7 +171,7 @@ function render(plan) {
       const more = el("button", "more", "Show the official text");
       more.onclick = () => { const open = ev.style.display === "block"; ev.style.display = open ? "none" : "block"; more.textContent = open ? "Show the official text" : "Hide the official text"; };
       card.append(more, ev);
-    } else if (s.kind !== "contact") {
+    } else if (!PLAIN.has(s.kind)) {
       card.append(el("div", "note", "We could not find this in the official pages we checked. Confirm with the office, or call 1345."));
     }
     steps.append(card);

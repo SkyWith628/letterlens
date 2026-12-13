@@ -72,3 +72,20 @@ def test_fake_mode_reads_bundled_sample_image_but_not_unknown_images():
     assert letter.doc_type == "stay_expiry" and "체류기간" in letter.korean_text
     with pytest.raises(UnsupportedInFakeMode):
         llm.read_letter(b"not a sample", "image/png")
+
+
+class IssuerLLM(FakeLLM):
+    """Adds a sender fact, the way the live model does."""
+
+    def extract(self, letter):
+        facts = super().extract(letter)
+        facts.facts.insert(0, Fact(id="f0", kind="issuer", statement_ko="국민건강보험공단"))
+        return facts
+
+
+def test_sender_and_contact_lines_are_not_counted_as_checkable(retriever, sample_text):
+    plan = analyze(IssuerLLM(), retriever, text=sample_text("health-insurance"), today=TODAY)
+    plain = [s for s in plan.steps if s.kind in {"issuer", "contact"}]
+    assert {s.kind for s in plain} == {"issuer", "contact"}
+    assert all(s.evidence is None for s in plain)
+    assert plan.total_count == len(plan.steps) - len(plain)

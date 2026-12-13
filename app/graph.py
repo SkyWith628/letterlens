@@ -30,6 +30,10 @@ from .schemas import (
 CORPUS_DIR = Path(__file__).resolve().parent.parent / "corpus"
 SEOUL = ZoneInfo("Asia/Seoul")
 
+# Who sent the letter and how to reach them are read off the letter itself.
+# There is no rule behind them to look up, so they are shown without a verified/unverified label.
+NOT_CHECKED = {"issuer", "contact"}
+
 DISCLAIMER = (
     "LetterLens explains letters. It is not legal advice and it can be wrong. "
     "Steps marked 'Not verified' were not found in the official pages we checked: confirm them with the "
@@ -75,7 +79,7 @@ def build_graph(llm: LLM, retriever: Retriever):
             "passages": {
                 fact.id: retriever.search(fact.statement_ko, k=3)
                 for fact in state["facts"].facts
-                if fact.kind != "contact"  # phone numbers are not something a rule page confirms
+                if fact.kind not in NOT_CHECKED
             }
         }
 
@@ -132,7 +136,7 @@ def build_graph(llm: LLM, retriever: Retriever):
         deadline = deadlines[0] if deadlines else None
         days_left = (date.fromisoformat(deadline) - today).days if deadline else None
         amounts = [f.amount_krw for f in facts.facts if f.kind == "amount" and f.amount_krw]
-        checkable = [s for s in steps if s.kind != "contact"]
+        checkable = [s for s in steps if s.kind not in NOT_CHECKED]
         return {
             "plan": ActionPlan(
                 language=state["language"],
