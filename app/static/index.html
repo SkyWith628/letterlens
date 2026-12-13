@@ -46,6 +46,12 @@
   .evidence a { color:var(--accent); word-break:break-all; }
   .step button.more { margin-top:8px; border:0; background:none; color:var(--accent); font-weight:600; padding:0; cursor:pointer; font-size:14px; }
   .note { font-size:14px; color:var(--warn); margin-top:8px; }
+  .letter { background:#eef0f5; color:#3d4a66; }
+  .alert { background:var(--badbg); color:var(--bad); border:1px solid #f0b8b3; border-radius:12px; padding:12px 14px; margin-bottom:12px; font-weight:600; }
+  .group { font-size:13px; font-weight:700; color:var(--soft); text-transform:uppercase; letter-spacing:.6px; margin:18px 2px 8px; }
+  .cal { margin-top:12px; border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:10px; padding:9px 14px; font-weight:700; cursor:pointer; font-size:15px; }
+  .step.conflict-card { border-color:#e3a19b; background:#fffafa; }
+  @media (max-width:480px) { .dday { grid-template-columns:1fr; } .dday .num { width:100%; } header h1 { font-size:22px; } }
   .disclaimer { font-size:13px; color:var(--soft); margin-top:16px; }
   #preview { max-width:100%; max-height:260px; border-radius:8px; margin-top:12px; display:none; border:1px solid var(--line); }
 </style>
@@ -54,24 +60,24 @@
 <main>
   <header>
     <h1>LetterLens</h1>
-    <p>Got a letter in Korean? Take a photo. See what to do, by when, and where the rule is written.</p>
+    <p id="tagline"></p>
   </header>
-  <div class="mode" id="mode">Demo mode: no AI model is attached. Sample letters and pasted text work; steps are not translated.</div>
+  <div class="mode" id="mode"></div>
 
   <section class="panel">
-    <label for="language">Explain it in</label>
+    <label for="language" id="l_lang"></label>
     <select id="language"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option></select>
 
     <div style="height:14px"></div>
     <div class="drop" id="drop" role="button" tabindex="0">
-      <strong>Take or choose a photo of the letter</strong>
-      <span>PNG or JPEG, up to 8 MB. The photo is not stored.</span>
+      <strong id="l_pick"></strong>
+      <span id="l_hint"></span>
       <input type="file" id="file" accept="image/png,image/jpeg,image/webp" capture="environment" hidden>
     </div>
     <img id="preview" alt="Selected letter">
     <div class="samples" id="samples"></div>
-    <details><summary>Or paste the Korean text</summary><textarea id="text" placeholder="한국어 안내문 내용을 붙여 넣으세요"></textarea></details>
-    <button class="go" id="go" disabled>Explain this letter</button>
+    <details><summary id="l_paste"></summary><textarea id="text" placeholder="한국어 안내문 내용을 붙여 넣으세요"></textarea></details>
+    <button class="go" id="go" disabled></button>
   </section>
 
   <div class="error" id="error" role="alert"></div>
@@ -82,7 +88,9 @@
         <div><h2 id="title"></h2><p id="summary"></p></div>
       </div>
       <div class="facts" id="facts"></div>
+      <button class="cal" id="cal" hidden></button>
     </div>
+    <div class="alert" id="alert" role="alert" hidden></div>
     <div class="meter" id="meter"></div>
     <div id="steps"></div>
     <p class="disclaimer" id="disclaimer"></p>
@@ -92,6 +100,79 @@
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 let chosen = null; // {file} | {sample}
+let lastPlan = null;
+let demoMode = false;
+let sampleList = [];
+
+const I18N = {
+  en: {
+    tagline: "Got a letter in Korean? Take a photo. See what to do, by when, and where the rule is written.",
+    demo: "Demo mode: no AI model is attached. Sample letters and pasted text work; steps are not translated.",
+    lang: "Explain it in", pick: "Take or choose a photo of the letter", hint: "PNG or JPEG, up to 8 MB. The photo is not stored.",
+    paste: "Or paste the Korean text", go: "Explain this letter", reading: "Reading the letter and checking the rules…", tryIt: "Try: ",
+    daysLeft: "days left", passed: "deadline passed", noDeadline: "no deadline found",
+    deadline: "Deadline", amount: "Amount", from: "From",
+    meter: (a, b) => a + " of " + b + " rules confirmed against the official text",
+    verified: "✓ Verified", unverified: "Not verified", conflict: "Differs from the official text", letter: "From your letter",
+    show: "Show the official text", hide: "Hide the official text", checked: "checked",
+    notFound: "We could not find this in the official texts we checked. Confirm with the office, or call 1345.",
+    alert: "One point in this letter differs from the official text. Check with the office before you pay.",
+    cal: "Add the deadline to my calendar",
+    gDo: "What to do", gKnow: "Good to know", gWho: "Who sent it and how to ask",
+    disclaimer: "This is an explanation, not legal advice. Rules change. For immigration questions call 1345 (Immigration Contact Center).",
+    failed: "Something went wrong. Please try again.",
+  },
+  vi: {
+    tagline: "Nhận được thư tiếng Hàn? Hãy chụp ảnh. Xem cần làm gì, trước ngày nào, và quy định được ghi ở đâu.",
+    demo: "Chế độ thử: chưa kết nối mô hình AI. Chỉ dùng được thư mẫu và văn bản dán vào; nội dung chưa được dịch.",
+    lang: "Giải thích bằng", pick: "Chụp hoặc chọn ảnh lá thư", hint: "PNG hoặc JPEG, tối đa 8 MB. Ảnh không được lưu lại.",
+    paste: "Hoặc dán nội dung tiếng Hàn", go: "Giải thích lá thư này", reading: "Đang đọc thư và đối chiếu quy định…", tryIt: "Thử mẫu: ",
+    daysLeft: "ngày còn lại", passed: "đã quá hạn", noDeadline: "không thấy hạn chót",
+    deadline: "Hạn chót", amount: "Số tiền", from: "Nơi gửi",
+    meter: (a, b) => a + "/" + b + " quy định đã được đối chiếu với văn bản chính thức",
+    verified: "✓ Đã xác minh", unverified: "Chưa xác minh", conflict: "Khác với văn bản chính thức", letter: "Theo thư của bạn",
+    show: "Xem văn bản chính thức", hide: "Ẩn văn bản chính thức", checked: "kiểm tra ngày",
+    notFound: "Chúng tôi không tìm thấy nội dung này trong các văn bản chính thức đã kiểm tra. Hãy hỏi lại cơ quan gửi thư hoặc gọi 1345.",
+    alert: "Một nội dung trong thư khác với văn bản chính thức. Hãy hỏi lại cơ quan gửi thư trước khi nộp tiền.",
+    cal: "Thêm hạn chót vào lịch",
+    gDo: "Việc cần làm", gKnow: "Điều nên biết", gWho: "Nơi gửi và cách liên hệ",
+    disclaimer: "Đây là phần giải thích, không phải tư vấn pháp lý. Quy định có thể thay đổi. Về xuất nhập cảnh, hãy gọi 1345.",
+    failed: "Đã xảy ra lỗi. Vui lòng thử lại.",
+  },
+  zh: {
+    tagline: "收到韩文信件？拍张照片，就能知道该做什么、截止日期，以及规定写在哪里。",
+    demo: "演示模式：未连接 AI 模型。只能使用样本信件和粘贴的文本，内容不会被翻译。",
+    lang: "解释语言", pick: "拍摄或选择信件照片", hint: "PNG 或 JPEG，最大 8 MB。照片不会被保存。",
+    paste: "或粘贴韩文内容", go: "解释这封信", reading: "正在读取信件并核对规定…", tryIt: "试用样本：",
+    daysLeft: "剩余天数", passed: "已过期限", noDeadline: "未找到期限",
+    deadline: "截止日期", amount: "金额", from: "发件机关",
+    meter: (a, b) => a + "/" + b + " 条规定已与官方文本核对",
+    verified: "✓ 已核实", unverified: "未核实", conflict: "与官方文本不符", letter: "来自您的信件",
+    show: "查看官方原文", hide: "收起官方原文", checked: "核对日期",
+    notFound: "我们在已核对的官方文本中没有找到这项内容。请向发件机关确认，或拨打 1345。",
+    alert: "信中有一项内容与官方文本不符。缴费前请先向发件机关确认。",
+    cal: "把截止日期加入日历",
+    gDo: "需要做的事", gKnow: "需要了解的事", gWho: "发件机关和咨询方式",
+    disclaimer: "以上是说明，不是法律意见。规定可能变更。出入境问题请拨打 1345。",
+    failed: "出错了，请重试。",
+  },
+};
+let T = I18N.en;
+
+function applyLanguage() {
+  T = I18N[$("language").value] || I18N.en;
+  document.documentElement.lang = $("language").value;
+  $("tagline").textContent = T.tagline; $("mode").textContent = T.demo;
+  $("l_lang").textContent = T.lang; $("l_pick").textContent = T.pick; $("l_hint").textContent = T.hint;
+  $("l_paste").textContent = T.paste; $("go").textContent = T.go;
+  $("samples").textContent = "";
+  for (const s of sampleList) {
+    const b = el("button", null, T.tryIt + s.label);
+    b.onclick = () => pick({ sample: s.id }, "/samples/" + encodeURIComponent(s.id) + ".png");
+    $("samples").append(b);
+  }
+  if (lastPlan) render(lastPlan, false);
+}
 
 function refresh() { $("go").disabled = !(chosen || $("text").value.trim()); }
 
@@ -106,14 +187,10 @@ $("drop").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") $("file")
 $("file").onchange = (e) => { const f = e.target.files[0]; if (f) pick({ file: f }, URL.createObjectURL(f)); };
 $("text").oninput = refresh;
 
+$("language").onchange = applyLanguage;
+applyLanguage();
 fetch("/api/health").then((r) => r.json()).then((h) => { if (h.mode === "fake") $("mode").style.display = "block"; });
-fetch("/api/samples").then((r) => r.json()).then((list) => {
-  for (const s of list) {
-    const b = el("button", null, "Try: " + s.label);
-    b.onclick = () => pick({ sample: s.id }, "/samples/" + encodeURIComponent(s.id) + ".png");
-    $("samples").append(b);
-  }
-});
+fetch("/api/samples").then((r) => r.json()).then((list) => { sampleList = list; applyLanguage(); });
 
 $("go").onclick = async () => {
   const body = new FormData();
@@ -121,64 +198,103 @@ $("go").onclick = async () => {
   if (chosen && chosen.file) body.append("file", chosen.file);
   else if (chosen && chosen.sample) body.append("sample", chosen.sample);
   else body.append("text", $("text").value);
-  $("go").disabled = true; $("go").textContent = "Reading the letter…";
+  $("go").disabled = true; $("go").textContent = T.reading;
   $("error").style.display = "none";
   try {
     const res = await fetch("/api/analyze", { method: "POST", body });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.detail || "Something went wrong.");
-    render(data);
+    if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : T.failed);
+    render(data, true);
   } catch (err) {
     $("error").textContent = err.message; $("error").style.display = "block"; $("result").hidden = true;
   } finally {
-    $("go").textContent = "Explain this letter"; refresh();
+    $("go").textContent = T.go; refresh();
   }
 };
 
 const PLAIN = new Set(["issuer", "contact"]); // read off the letter, nothing to verify
-const BADGE = { verified: "✓ Verified", unverified: "Not verified", conflict: "Conflicts with official page" };
+const PERSONAL = new Set(["deadline", "amount"]); // the reader's own date and sum: no official page can confirm them
+const GROUPS = [["gDo", ["deadline", "amount", "action"]], ["gKnow", ["consequence", "other"]], ["gWho", ["issuer", "contact"]]];
 
-function render(plan) {
+// What the badge says. A personal date or amount with no source is not a failed check.
+function label(s) {
+  if (PLAIN.has(s.kind)) return null;
+  if (s.status === "unverified" && PERSONAL.has(s.kind)) return "letter";
+  return s.status;
+}
+
+function downloadCalendar(plan) {
+  const day = plan.deadline.replaceAll("-", "");
+  const next = new Date(plan.deadline + "T00:00:00Z"); next.setUTCDate(next.getUTCDate() + 1);
+  const end = next.toISOString().slice(0, 10).replaceAll("-", "");
+  const clean = (v) => String(v).replace(/[\\;,]/g, " ").replace(/\s+/g, " ");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LetterLens//EN", "BEGIN:VEVENT",
+    "UID:" + day + "-" + Date.now() + "@letterlens", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
+    "DTSTART;VALUE=DATE:" + day, "DTEND;VALUE=DATE:" + end, "SUMMARY:" + clean(T.deadline + ": " + plan.title_ko),
+    "DESCRIPTION:" + clean(plan.summary), "BEGIN:VALARM", "TRIGGER:-P3D", "ACTION:DISPLAY", "DESCRIPTION:" + clean(plan.title_ko), "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = el("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "letterlens-deadline.ics";
+  document.body.append(a); a.click(); a.remove();
+}
+
+function stepCard(s) {
+  const kind = label(s);
+  const card = el("div", "step" + (s.status === "conflict" ? " conflict-card" : ""));
+  const top = el("div", "top"); top.append(el("div", null, s.text));
+  if (kind) top.append(el("span", "badge " + kind, T[kind]));
+  card.append(top);
+  if (!s.text.includes(s.original_ko)) card.append(el("div", "ko", s.original_ko));
+  if (s.evidence) {
+    const ev = el("div", "evidence" + (s.status === "conflict" ? " conflict" : ""));
+    ev.append(el("div", null, "“" + s.evidence.quote_ko + "”"));
+    if (s.evidence.quote_translation) ev.append(el("div", "ko", s.evidence.quote_translation));
+    const link = el("a", null, s.evidence.source_title);
+    if (/^https:\/\//.test(s.evidence.source_url)) { link.href = s.evidence.source_url; link.target = "_blank"; link.rel = "noopener noreferrer"; }
+    const src = el("div", "ko"); src.append(link, document.createTextNode(" · " + T.checked + " " + s.evidence.checked_at));
+    ev.append(src);
+    const more = el("button", "more", T.show);
+    const toggle = (open) => { ev.style.display = open ? "block" : "none"; more.textContent = open ? T.hide : T.show; };
+    more.onclick = () => toggle(ev.style.display !== "block");
+    card.append(more, ev);
+    if (s.status === "conflict") toggle(true); // a conflict is the one thing the reader must not miss
+  } else if (kind === "unverified") {
+    card.append(el("div", "note", T.notFound));
+  }
+  return card;
+}
+
+function render(plan, scroll) {
+  lastPlan = plan;
   const d = $("dnum"); d.textContent = ""; d.className = "num";
-  if (plan.days_left == null) { d.textContent = "—"; d.append(el("small", null, "no deadline found")); }
-  else if (plan.days_left < 0) { d.classList.add("late"); d.textContent = "D+" + (-plan.days_left); d.append(el("small", null, "deadline passed")); }
-  else { d.textContent = "D-" + plan.days_left; d.append(el("small", null, "days left")); }
+  if (plan.days_left == null) { d.textContent = "—"; d.append(el("small", null, T.noDeadline)); }
+  else if (plan.days_left < 0) { d.classList.add("late"); d.textContent = "D+" + (-plan.days_left); d.append(el("small", null, T.passed)); }
+  else { d.textContent = "D-" + plan.days_left; d.append(el("small", null, T.daysLeft)); }
   $("title").textContent = plan.title_ko;
   $("summary").textContent = plan.summary;
 
   const facts = $("facts"); facts.textContent = "";
   const add = (k, v) => { if (v) { const box = el("div"); box.append(el("b", null, k), document.createTextNode(v)); facts.append(box); } };
-  add("Deadline", plan.deadline);
-  add("Amount", plan.amount_krw ? plan.amount_krw.toLocaleString("en-US") + " KRW" : null);
-  add("From", plan.issuer);
+  add(T.deadline, plan.deadline);
+  add(T.amount, plan.amount_krw ? plan.amount_krw.toLocaleString("en-US") + " KRW" : null);
+  add(T.from, plan.issuer);
+  $("cal").hidden = !plan.deadline; $("cal").textContent = T.cal; $("cal").onclick = () => downloadCalendar(plan);
 
-  $("meter").textContent = plan.verified_count + " of " + plan.total_count + " points confirmed against official pages";
+  const rules = plan.steps.filter((s) => ["verified", "unverified", "conflict"].includes(label(s)));
+  $("meter").textContent = T.meter(rules.filter((s) => s.status === "verified").length, rules.length);
+  const conflict = plan.steps.some((s) => s.status === "conflict");
+  $("alert").hidden = !conflict; $("alert").textContent = T.alert;
+
   const steps = $("steps"); steps.textContent = "";
-  for (const s of plan.steps) {
-    const card = el("div", "step");
-    const top = el("div", "top"); top.append(el("div", null, s.text));
-    if (!PLAIN.has(s.kind)) top.append(el("span", "badge " + s.status, BADGE[s.status]));
-    card.append(top);
-    if (!s.text.includes(s.original_ko)) card.append(el("div", "ko", s.original_ko));
-    if (s.evidence) {
-      const ev = el("div", "evidence" + (s.status === "conflict" ? " conflict" : ""));
-      ev.append(el("div", null, "“" + s.evidence.quote_ko + "”"));
-      if (s.evidence.quote_translation) ev.append(el("div", "ko", s.evidence.quote_translation));
-      const link = el("a", null, s.evidence.source_title);
-      if (/^https:\/\//.test(s.evidence.source_url)) { link.href = s.evidence.source_url; link.target = "_blank"; link.rel = "noopener noreferrer"; }
-      const src = el("div", "ko"); src.append(link, document.createTextNode(" · checked " + s.evidence.checked_at));
-      ev.append(src);
-      const more = el("button", "more", "Show the official text");
-      more.onclick = () => { const open = ev.style.display === "block"; ev.style.display = open ? "none" : "block"; more.textContent = open ? "Show the official text" : "Hide the official text"; };
-      card.append(more, ev);
-    } else if (!PLAIN.has(s.kind)) {
-      card.append(el("div", "note", "We could not find this in the official pages we checked. Confirm with the office, or call 1345."));
-    }
-    steps.append(card);
+  for (const [title, kinds] of GROUPS) {
+    const mine = plan.steps.filter((s) => kinds.includes(s.kind));
+    if (!mine.length) continue;
+    mine.sort((a, b) => (b.status === "conflict") - (a.status === "conflict") || kinds.indexOf(a.kind) - kinds.indexOf(b.kind));
+    steps.append(el("div", "group", T[title]));
+    for (const s of mine) steps.append(stepCard(s));
   }
-  $("disclaimer").textContent = plan.disclaimer;
+  $("disclaimer").textContent = T.disclaimer;
   $("result").hidden = false;
-  $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (scroll) $("result").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 </script>
 </body>
