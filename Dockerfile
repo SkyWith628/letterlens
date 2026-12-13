@@ -1,4 +1,4 @@
-# Runs anywhere that gives the container a port. 7860 is what Hugging Face Spaces expects.
+# Runs anywhere that gives the container a port. Render and other hosts set PORT themselves; 7860 is the local default.
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=7860

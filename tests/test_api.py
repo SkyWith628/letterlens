@@ -36,6 +36,9 @@ def test_saved_answer_is_served_for_a_sample_with_today_s_day_count(tmp_path, mo
 
     import app.main as main
 
+    empty = tmp_path / "empty"
+    empty.mkdir()
+    monkeypatch.setattr(main, "CACHE_DIR", empty)
     body = client.post("/api/analyze", data={"sample": "fine-notice", "language": "en"}).json()
     assert body["cached"] is False
     body.update(summary="saved from a real run", days_left=999, mode="live")

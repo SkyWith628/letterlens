@@ -1,0 +1,86 @@
+{
+  "language": "vi",
+  "doc_type": "health_insurance",
+  "issuer": "국민건강보험공단",
+  "title_ko": "건강보험료 납부 고지서 (지역가입자)",
+  "summary": "Đây là giấy báo nộp phí bảo hiểm y tế (người tham gia theo khu vực) từ 국민건강보험공단 (Công ty Bảo hiểm Y tế Quốc dân). Việc quan trọng nhất là nộp 152,790원 trước ngày 2026. 12. 28.",
+  "deadline": "2026-12-28",
+  "days_left": 15,
+  "amount_krw": 152790,
+  "steps": [
+    {
+      "fact_id": "f1",
+      "kind": "issuer",
+      "text": "Thư này do 국민건강보험공단 (Công ty Bảo hiểm Y tế Quốc dân) gửi.",
+      "original_ko": "국민건강보험공단",
+      "status": "unverified",
+      "evidence": null,
+      "quote_rejected": false
+    },
+    {
+      "fact_id": "f2",
+      "kind": "amount",
+      "text": "Phí bảo hiểm y tế của tháng 1 năm 2027 là 152,790원. Đây là số tiền bạn cần nộp.",
+      "original_ko": "2027년 1월분 건강보험료는 152,790원입니다.",
+      "status": "unverified",
+      "evidence": null,
+      "quote_rejected": false
+    },
+    {
+      "fact_id": "f3",
+      "kind": "deadline",
+      "text": "Hạn nộp là đến ngày 2026. 12. 28. Hãy nộp trong thời hạn này.",
+      "original_ko": "납부기한: 2026. 12. 28. 까지 납부하시기 바랍니다.",
+      "status": "unverified",
+      "evidence": null,
+      "quote_rejected": false
+    },
+    {
+      "fact_id": "f4",
+      "kind": "consequence",
+      "text": "Nếu không nộp đến hạn, sẽ bị cộng thêm tiền chậm nộp (연체금).",
+      "original_ko": "납부기한까지 납부하지 않으면 연체금이 가산됩니다.",
+      "status": "verified",
+      "evidence": {
+        "source_title": "국민건강보험법 제80조(연체금)",
+        "source_url": "https://www.law.go.kr/법령/국민건강보험법",
+        "checked_at": "2026-12-13",
+        "quote_ko": "공단은 보험료등의 납부의무자가 납부기한까지 보험료등을 내지 아니하면 그 납부기한이 지난 날부터 매 1일이 경과할 때마다 다음 각 호에 해당하는 연체금을 징수한다.",
+        "quote_translation": "Công đoàn thu tiền chậm nộp theo các mục sau đây, tính cho mỗi một ngày trôi qua kể từ ngày sau hạn nộp, nếu người có nghĩa vụ nộp phí bảo hiểm không nộp phí bảo hiểm v.v. đến hạn nộp."
+      },
+      "quote_rejected": false
+    },
+    {
+      "fact_id": "f5",
+      "kind": "consequence",
+      "text": "Nếu nợ phí bảo hiểm, việc cho phép lưu trú như gia hạn thời gian lưu trú có thể bị hạn chế. Vì vậy hãy cố gắng nộp đúng hạn.",
+      "original_ko": "보험료를 체납하면 체류기간 연장 등 체류허가가 제한될 수 있습니다.",
+      "status": "unverified",
+      "evidence": null,
+      "quote_rejected": false
+    },
+    {
+      "fact_id": "f6",
+      "kind": "action",
+      "text": "Bạn có thể nộp bằng tài khoản ảo (가상계좌), quầy ngân hàng, cửa hàng tiện lợi hoặc ứng dụng The건강보험.",
+      "original_ko": "가상계좌, 은행 창구, 편의점 또는 The건강보험 앱에서 납부할 수 있습니다.",
+      "status": "unverified",
+      "evidence": null,
+      "quote_rejected": false
+    },
+    {
+      "fact_id": "f7",
+      "kind": "contact",
+      "text": "Nếu có thắc mắc, hãy gọi 국민건강보험공단 (Công ty Bảo hiểm Y tế Quốc dân) theo số ☎ 1577-1000.",
+      "original_ko": "문의: 국민건강보험공단 ☎ 1577-1000",
+      "status": "unverified",
+      "evidence": null,
+      "quote_rejected": false
+    }
+  ],
+  "verified_count": 1,
+  "total_count": 5,
+  "mode": "live",
+  "disclaimer": "LetterLens explains letters. It is not legal advice and it can be wrong. Steps marked 'Not verified' were not found in the official pages we checked: confirm them with the office that sent the letter, or call the Immigration Contact Center at 1345 (multilingual).",
+  "cached": false
+}

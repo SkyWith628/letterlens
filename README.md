@@ -47,7 +47,7 @@ uvicorn app.main:app --reload
 Open http://127.0.0.1:8000. Without a key (or with `LETTERLENS_FAKE=1`) the app runs in demo mode:
 the bundled sample letters and pasted text work through a rule-based pipeline, with no translation.
 
-Deploy (any host that runs a container; the port defaults to 7860 for Hugging Face Spaces):
+Deploy (any host that runs a container; see `deploy/render.md` for the free Render setup):
 
 ```bash
 python -m eval.build_cache    # once, with a key: saves real answers for the 3 sample letters x 3 languages

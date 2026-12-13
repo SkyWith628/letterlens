@@ -1,0 +1,15 @@
+# Render blueprint: one free Docker web service.
+# The API key is typed into the Render dashboard, never stored here.
+services:
+  - type: web
+    name: letterlens
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: LETTERLENS_DAILY_LIMIT
+        value: "200"

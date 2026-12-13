@@ -1,0 +1,104 @@
+{
+  "language": "zh",
+  "doc_type": "fine",
+  "issuer": "인천출입국·외국인청",
+  "title_ko": "과태료 부과 사전통지서",
+  "summary": "这是인천출입국·外国人厅（인천출입국·외국인청，仁川出入境·外国人厅）发出的《过失款（过태료）处罚事先通知书》，说明您因护照重新签发后未在15天内申报变更而被拟处以罚款。最重要的是在2027. 1. 8. 之前决定是提出意见还是自愿缴纳。",
+  "deadline": "2027-01-08",
+  "days_left": 26,
+  "amount_krw": 100000,
+  "steps": [
+    {
+      "fact_id": "f1",
+      "kind": "issuer",
+      "text": "发出这封信的是인천출입국·외국인청장（仁川出入境·外国人厅厅长）。",
+      "original_ko": "인천출입국·외국인청장",
+      "status": "unverified",
+      "evidence": null,
+      "quote_rejected": false
+    },
+    {
+      "fact_id": "f2",
+      "kind": "other",
+      "text": "通知指出的违规内容是：违反外国人登录事项变更申报义务，即护照重新签发后，没有在15天内申报。",
+      "original_ko": "위반내용: 외국인등록사항 변경신고 의무 위반 (여권 재발급 후 15일 이내 미신고)",
+      "status": "verified",
+      "evidence": {
+        "source_title": "출입국관리법 제35조(외국인등록사항의 변경신고)",
+        "source_url": "https://www.law.go.kr/법령/출입국관리법",
+        "checked_at": "2026-12-13",
+        "quote_ko": "제35조(외국인등록사항의 변경신고) 제31조에 따라 등록을 한 외국인은 다음 각 호의 어느 하나에 해당하는 사항이 변경되었을 때에는 대통령령으로 정하는 바에 따라 15일 이내에 체류지 관할 지방출입국ㆍ외국인관서의 장에게 외국인등록사항 변경신고를 하여야 한다. … 2. 여권의 번호, 발급일자 및 유효기간",
+        "quote_translation": "第35条（外国人登录事项的变更申报）根据第31条已办理登录的外国人，当下列各项之一发生变更时，应按总统令规定，在15天内向居住地管辖的地方出入境·外国人官署负责人申报外国人登录事项变更。…… 2. 护照的号码、签发日期及有效期限"
+      },
+      "quote_rejected": false
+    },
+    {
+      "fact_id": "f3",
+      "kind": "amount",
+      "text": "拟处罚款金额为100,000원（10万韩元）。",
+      "original_ko": "과태료 금액: 100,000원",
+      "status": "unverified",
+      "evidence": null,
+      "quote_rejected": false
+    },
+    {
+      "fact_id": "f4",
+      "kind": "deadline",
+      "text": "如果您对这项处罚有意见，可以在2027. 1. 8. 之前提交意见。当事人可以在期限内按规定方式陈述意见或提交所需材料。",
+      "original_ko": "의견제출 기한: 2027. 1. 8. 까지 의견을 제출할 수 있습니다.",
+      "status": "verified",
+      "evidence": {
+        "source_title": "질서위반행위규제법 제16조(사전통지 및 의견 제출 등)",
+        "source_url": "https://www.law.go.kr/법령/질서위반행위규제법",
+        "checked_at": "2026-12-13",
+        "quote_ko": "② 당사자는 의견 제출 기한 이내에 대통령령으로 정하는 방법에 따라 행정청에 의견을 진술하거나 필요한 자료를 제출할 수 있다.",
+        "quote_translation": "② 当事人可以在意见提交期限内，按总统令规定的方法，向行政机关陈述意见或提交必要的材料。"
+      },
+      "quote_rejected": false
+    },
+    {
+      "fact_id": "f5",
+      "kind": "action",
+      "text": "如果在意见提交期限内自愿缴纳，可以获得罚款20%的减免。",
+      "original_ko": "의견제출 기한 내에 자진 납부하면 과태료의 20퍼센트를 감경받을 수 있습니다.",
+      "status": "verified",
+      "evidence": {
+        "source_title": "질서위반행위규제법 시행령 제5조(자진납부자에 대한 과태료 감경)",
+        "source_url": "https://www.law.go.kr/법령/질서위반행위규제법시행령",
+        "checked_at": "2026-12-13",
+        "quote_ko": "제5조(자진납부자에 대한 과태료 감경) 법 제18조제1항에 따라 자진납부하는 경우 감경할 수 있는 금액은 부과될 과태료의 100분의 20의 범위 이내로 한다.",
+        "quote_translation": "第5条（对自愿缴纳者的罚款减免）根据法第18条第1款自愿缴纳时，可减免的金额在应处罚款的100分之20范围以内。"
+      },
+      "quote_rejected": false
+    },
+    {
+      "fact_id": "f6",
+      "kind": "consequence",
+      "text": "如果没有在期限内缴纳，会被加收滞纳金，拖欠时可能被强制征收。",
+      "original_ko": "기한 내 납부하지 않으면 가산금이 부과되고 체납 시 강제징수될 수 있습니다.",
+      "status": "verified",
+      "evidence": {
+        "source_title": "질서위반행위규제법 제24조(가산금 징수 및 체납처분 등)",
+        "source_url": "https://www.law.go.kr/법령/질서위반행위규제법",
+        "checked_at": "2026-12-13",
+        "quote_ko": "① 행정청은 당사자가 납부기한까지 과태료를 납부하지 아니한 때에는 납부기한을 경과한 날부터 체납된 과태료에 대하여 100분의 3에 상당하는 가산금을 징수한다.",
+        "quote_translation": "① 当事人未在缴纳期限前缴纳罚款时，行政机关应自缴纳期限过后之日起，对拖欠的罚款征收相当于100分之3的滞纳金。"
+      },
+      "quote_rejected": false
+    },
+    {
+      "fact_id": "f7",
+      "kind": "contact",
+      "text": "如有疑问，可以打电话到인천출입국·외국인청（仁川出入境·外国人厅）：☎ 1345。",
+      "original_ko": "문의: 인천출입국·외국인청 ☎ 1345",
+      "status": "unverified",
+      "evidence": null,
+      "quote_rejected": false
+    }
+  ],
+  "verified_count": 4,
+  "total_count": 5,
+  "mode": "live",
+  "disclaimer": "LetterLens explains letters. It is not legal advice and it can be wrong. Steps marked 'Not verified' were not found in the official pages we checked: confirm them with the office that sent the letter, or call the Immigration Contact Center at 1345 (multilingual).",
+  "cached": false
+}
