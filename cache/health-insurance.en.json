@@ -3,7 +3,7 @@
   "doc_type": "health_insurance",
   "issuer": "국민건강보험공단",
   "title_ko": "건강보험료 납부 고지서 (지역가입자)",
-  "summary": "This is a health insurance premium bill from 국민건강보험공단 (National Health Insurance Service) for a regional (self-employed or non-workplace) subscriber. The most important thing is to pay 152,790 won by 2026. 12. 28.",
+  "summary": "This is a health insurance premium bill from 국민건강보험공단 (National Health Insurance Service) for a locally enrolled member. The most important thing to do is pay 152,790 won by 2026. 12. 28.",
   "deadline": "2026-12-28",
   "days_left": 15,
   "amount_krw": 152790,
@@ -11,7 +11,7 @@
     {
       "fact_id": "f1",
       "kind": "issuer",
-      "text": "This letter comes from 국민건강보험공단 (National Health Insurance Service). It is a health insurance premium payment notice for regional subscribers (지역가입자).",
+      "text": "This letter comes from 국민건강보험공단 (National Health Insurance Service).",
       "original_ko": "국민건강보험공단",
       "status": "unverified",
       "evidence": null,
@@ -20,7 +20,7 @@
     {
       "fact_id": "f2",
       "kind": "amount",
-      "text": "The health insurance premium for January 2027 is 152,790 won. This is the amount you are asked to pay.",
+      "text": "The health insurance premium for January 2027 is 152,790원 (won). This is the amount you are asked to pay.",
       "original_ko": "2027년 1월분 건강보험료는 152,790원입니다.",
       "status": "unverified",
       "evidence": null,
@@ -29,7 +29,7 @@
     {
       "fact_id": "f3",
       "kind": "deadline",
-      "text": "The payment deadline is 2026. 12. 28. Please pay by this date.",
+      "text": "The letter asks you to pay by 2026. 12. 28. Make sure your payment is made on or before that date.",
       "original_ko": "납부기한: 2026. 12. 28. 까지 납부하시기 바랍니다.",
       "status": "unverified",
       "evidence": null,
@@ -38,7 +38,7 @@
     {
       "fact_id": "f4",
       "kind": "consequence",
-      "text": "If you do not pay by the deadline, a late fee (연체금) will be added to the amount you owe.",
+      "text": "The letter says that if you do not pay by the due date, a late fee (연체금) will be added. Korean law says the same: the Service collects a late fee for each day that passes after the due date. The letter and the law agree.",
       "original_ko": "납부기한까지 납부하지 않으면 연체금이 가산됩니다.",
       "status": "verified",
       "evidence": {
@@ -46,14 +46,14 @@
         "source_url": "https://www.law.go.kr/법령/국민건강보험법",
         "checked_at": "2026-12-13",
         "quote_ko": "공단은 보험료등의 납부의무자가 납부기한까지 보험료등을 내지 아니하면 그 납부기한이 지난 날부터 매 1일이 경과할 때마다 다음 각 호에 해당하는 연체금을 징수한다.",
-        "quote_translation": "The Service collects a late fee, as set out in the following items, for every day that passes after the payment deadline, if a person obliged to pay premiums does not pay them by the deadline."
+        "quote_translation": "The Service shall collect a late fee, as set out in each of the following items, for every day that passes from the day after the due date, if a person obliged to pay premiums and similar charges does not pay them by the due date."
       },
       "quote_rejected": false
     },
     {
       "fact_id": "f5",
       "kind": "consequence",
-      "text": "If premiums remain unpaid, permission to stay in Korea may be restricted, for example when you apply to extend your period of stay.",
+      "text": "The letter says that if you do not pay your premium, permission to stay in Korea, such as an extension of your stay period, may be restricted. Keep this in mind when deciding when to pay.",
       "original_ko": "보험료를 체납하면 체류기간 연장 등 체류허가가 제한될 수 있습니다.",
       "status": "unverified",
       "evidence": null,
@@ -62,7 +62,7 @@
     {
       "fact_id": "f6",
       "kind": "action",
-      "text": "You can pay by virtual bank account (가상계좌), at a bank counter, at a convenience store, or in the The건강보험 app. Choose whichever is easiest for you.",
+      "text": "You can pay by virtual account (가상계좌), at a bank counter, at a convenience store, or in the The건강보험 app.",
       "original_ko": "가상계좌, 은행 창구, 편의점 또는 The건강보험 앱에서 납부할 수 있습니다.",
       "status": "unverified",
       "evidence": null,
