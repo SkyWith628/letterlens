@@ -10,7 +10,7 @@ Built for **SLAY HACKS 2026** (https://slayy-hacks.devpost.com/).
 
 ![A fine notice whose discount differs from the enforcement decree](docs/screenshots/differs-from-official-text.png)
 
-More screens: [verified rule with the law open](docs/screenshots/verified-official-text.png), [not verified](docs/screenshots/not-verified.png), [phone view in Vietnamese and Chinese](docs/screenshots/phone-vietnamese-chinese.png).
+More screens: [verified rule with the law open](docs/screenshots/verified-official-text.png), [not verified](docs/screenshots/not-verified.png), [phone view in Vietnamese and Chinese](docs/screenshots/phone-vietnamese-chinese.png), [a real bill with details masked](docs/screenshots/real-bill.png).
 
 > Evidence: 25 articles of Korean law (50 passages). On 15 made-up letters with a live model (Dec 13, 2026): letter facts 44 of 45, rule statements confirmed 21 of 31, conflict calls 15 of 15.
 
