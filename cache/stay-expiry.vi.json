@@ -3,7 +3,7 @@
   "doc_type": "stay_expiry",
   "issuer": "서울출입국·외국인청",
   "title_ko": "체류기간 만료 예정 안내",
-  "summary": "Đây là thông báo của 서울출입국·외국인청 (Cục Xuất nhập cảnh và Người nước ngoài Seoul) cho biết thời hạn lưu trú của bạn sắp hết. Việc quan trọng nhất là nộp đơn xin gia hạn thời gian lưu trú trước ngày hết hạn 2026. 12. 31. nếu bạn muốn ở lại tiếp.",
+  "summary": "Đây là thông báo của 서울출입국·외국인청 (Cơ quan Xuất nhập cảnh và Người nước ngoài Seoul) về việc thời hạn lưu trú của bạn sắp hết. Việc quan trọng nhất là nếu muốn ở lại lâu hơn, bạn phải nộp đơn xin gia hạn thời gian lưu trú trước ngày hết hạn 2026. 12. 31.",
   "deadline": "2026-12-31",
   "days_left": 18,
   "amount_krw": null,
@@ -11,7 +11,7 @@
     {
       "fact_id": "f1",
       "kind": "issuer",
-      "text": "Thư này do 서울출입국·외국인청 (Cục Xuất nhập cảnh và Người nước ngoài Seoul) gửi.",
+      "text": "Thư này do 서울출입국·외국인청 (Cơ quan Xuất nhập cảnh và Người nước ngoài Seoul) gửi cho bạn.",
       "original_ko": "서울출입국·외국인청",
       "status": "unverified",
       "evidence": null,
@@ -20,7 +20,7 @@
     {
       "fact_id": "f2",
       "kind": "deadline",
-      "text": "Thư cho biết ngày hết hạn lưu trú của bạn là 2026. 12. 31. Hãy ghi nhớ ngày này.",
+      "text": "Thư cho biết ngày hết hạn thời gian lưu trú của bạn là 2026. 12. 31. Hãy ghi nhớ ngày này.",
       "original_ko": "귀하의 체류기간 만료일은 2026. 12. 31. 입니다.",
       "status": "unverified",
       "evidence": null,
@@ -29,7 +29,7 @@
     {
       "fact_id": "f3",
       "kind": "action",
-      "text": "Thư nói rằng nếu muốn gia hạn thời gian lưu trú, bạn phải nộp đơn xin 체류기간 연장허가 (giấy phép gia hạn thời gian lưu trú) trước ngày hết hạn. Luật cũng quy định như vậy, nên nội dung thư phù hợp với luật. Bạn cần nộp đơn trước ngày hết hạn nếu muốn tiếp tục ở lại.",
+      "text": "Thư nói rằng nếu muốn gia hạn thời gian lưu trú, bạn phải nộp đơn xin 체류기간 연장허가 (giấy phép gia hạn thời gian lưu trú) trước ngày hết hạn. Luật cũng quy định như vậy, nên nội dung thư và luật phù hợp với nhau. Hãy nộp đơn xin gia hạn trước ngày hết hạn.",
       "original_ko": "체류기간을 연장하려면 만료일 전까지 체류기간 연장허가를 신청하여야 합니다.",
       "status": "verified",
       "evidence": {
@@ -37,14 +37,14 @@
         "source_url": "https://www.law.go.kr/법령/출입국관리법",
         "checked_at": "2026-12-13",
         "quote_ko": "제25조(체류기간 연장허가) ① 외국인이 체류기간을 초과하여 계속 체류하려면 대통령령으로 정하는 바에 따라 체류기간이 끝나기 전에 법무부장관의 체류기간 연장허가를 받아야 한다.",
-        "quote_translation": "Điều 25 (Cho phép gia hạn thời gian lưu trú) ① Người nước ngoài muốn tiếp tục lưu trú quá thời gian lưu trú thì, theo quy định của Sắc lệnh Tổng thống, phải xin và nhận được giấy phép gia hạn thời gian lưu trú của Bộ trưởng Bộ Tư pháp trước khi thời gian lưu trú kết thúc."
+        "quote_translation": "Điều 25 (Cho phép gia hạn thời gian lưu trú) ① Người nước ngoài muốn tiếp tục lưu trú quá thời gian lưu trú thì, theo quy định của Sắc lệnh Tổng thống, phải nhận được giấy phép gia hạn thời gian lưu trú của Bộ trưởng Bộ Tư pháp trước khi thời gian lưu trú kết thúc."
       },
       "quote_rejected": false
     },
     {
       "fact_id": "f4",
       "kind": "action",
-      "text": "Thư hướng dẫn bạn đặt lịch hẹn trên 하이코리아 (HiKorea, www.hikorea.go.kr), sau đó đến văn phòng xuất nhập cảnh phụ trách khu vực của bạn theo lịch hẹn.",
+      "text": "Thư yêu cầu bạn đặt lịch hẹn trên 하이코리아 (HiKorea, www.hikorea.go.kr), sau đó đến văn phòng xuất nhập cảnh và người nước ngoài phụ trách khu vực của bạn.",
       "original_ko": "하이코리아(www.hikorea.go.kr)에서 방문 예약 후 관할 출입국·외국인관서를 방문하시기 바랍니다.",
       "status": "unverified",
       "evidence": null,
@@ -53,7 +53,7 @@
     {
       "fact_id": "f5",
       "kind": "consequence",
-      "text": "Thư cảnh báo rằng nếu bạn không nộp đơn trong thời hạn, bạn có thể bị phạt tiền (범칙금) hoặc bị yêu cầu xuất cảnh và các bất lợi khác.",
+      "text": "Thư cho biết nếu bạn không nộp đơn trong thời hạn, bạn có thể bị phạt tiền (범칙금) hoặc bị yêu cầu xuất cảnh, hoặc chịu các bất lợi khác.",
       "original_ko": "기간 내 신청하지 않으면 범칙금 부과 또는 출국 조치 등 불이익을 받을 수 있습니다.",
       "status": "unverified",
       "evidence": null,
@@ -62,7 +62,7 @@
     {
       "fact_id": "f6",
       "kind": "contact",
-      "text": "Nếu có thắc mắc, bạn có thể gọi 외국인종합안내센터 (Trung tâm hướng dẫn tổng hợp cho người nước ngoài) theo số ☎ 1345.",
+      "text": "Nếu có thắc mắc, bạn có thể gọi 외국인종합안내센터 (Trung tâm Thông tin Tổng hợp dành cho Người nước ngoài) theo số ☎ 1345.",
       "original_ko": "문의: 외국인종합안내센터 ☎ 1345",
       "status": "unverified",
       "evidence": null,

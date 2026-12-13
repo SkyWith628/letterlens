@@ -3,7 +3,7 @@
   "doc_type": "stay_expiry",
   "issuer": "서울출입국·외국인청",
   "title_ko": "체류기간 만료 예정 안내",
-  "summary": "This is a notice from 서울출입국·외국인청 (Seoul Immigration Office) saying your permitted stay in Korea is due to expire. The most important thing is to apply for an extension of stay before your expiry date, 2026. 12. 31., if you want to keep staying.",
+  "summary": "This is a notice from 서울출입국·외국인청 (Seoul Immigration Office) saying your permitted stay in Korea is due to end on 2026. 12. 31. The most important thing to do is apply for an extension of stay before that date if you want to keep staying in Korea.",
   "deadline": "2026-12-31",
   "days_left": 18,
   "amount_krw": null,
@@ -20,7 +20,7 @@
     {
       "fact_id": "f2",
       "kind": "deadline",
-      "text": "The letter says your period of stay ends on 2026. 12. 31. Keep this date in mind.",
+      "text": "The letter says your period of stay ends on 2026. 12. 31. Please note this date.",
       "original_ko": "귀하의 체류기간 만료일은 2026. 12. 31. 입니다.",
       "status": "unverified",
       "evidence": null,
@@ -29,7 +29,7 @@
     {
       "fact_id": "f3",
       "kind": "action",
-      "text": "The letter says that if you want to extend your stay, you must apply for permission to extend your period of stay before the expiry date. The law agrees with this: it says a foreigner who wants to stay beyond their period of stay must get extension permission from the Minister of Justice before the period ends. So you should apply before 2026. 12. 31.",
+      "text": "The letter says that if you want to extend your stay, you must apply for permission to extend your period of stay before the end date. The law agrees with this. Korean law says that a foreigner who wants to stay longer than their permitted period must get the Minister of Justice's permission before the period ends.",
       "original_ko": "체류기간을 연장하려면 만료일 전까지 체류기간 연장허가를 신청하여야 합니다.",
       "status": "verified",
       "evidence": {
@@ -37,14 +37,14 @@
         "source_url": "https://www.law.go.kr/법령/출입국관리법",
         "checked_at": "2026-12-13",
         "quote_ko": "제25조(체류기간 연장허가) ① 외국인이 체류기간을 초과하여 계속 체류하려면 대통령령으로 정하는 바에 따라 체류기간이 끝나기 전에 법무부장관의 체류기간 연장허가를 받아야 한다.",
-        "quote_translation": "Article 25 (Permission to Extend Period of Stay) ① A foreigner who wishes to continue staying beyond the period of stay must, in accordance with Presidential Decree, obtain permission to extend the period of stay from the Minister of Justice before the period of stay ends."
+        "quote_translation": "Article 25 (Permission to Extend Period of Stay) ① A foreigner who wishes to continue staying beyond the period of stay must obtain permission to extend the period of stay from the Minister of Justice, in accordance with Presidential Decree, before the period of stay ends."
       },
       "quote_rejected": false
     },
     {
       "fact_id": "f4",
       "kind": "action",
-      "text": "The letter asks you to book a visit on 하이코리아 (HiKorea, www.hikorea.go.kr) and then go to the immigration office that covers your area (관할 출입국·외국인관서).",
+      "text": "The letter asks you to book a visit on 하이코리아 (HiKorea) at www.hikorea.go.kr, and then go to the immigration office that covers your area (관할 출입국·외국인관서).",
       "original_ko": "하이코리아(www.hikorea.go.kr)에서 방문 예약 후 관할 출입국·외국인관서를 방문하시기 바랍니다.",
       "status": "unverified",
       "evidence": null,
@@ -53,7 +53,7 @@
     {
       "fact_id": "f5",
       "kind": "consequence",
-      "text": "The letter says that if you do not apply within the period, you may face disadvantages such as a fine (범칙금) or an order to leave Korea.",
+      "text": "The letter says that if you do not apply within the period, you may face disadvantages such as a fine (범칙금) or an order to leave Korea. Please apply before the end date.",
       "original_ko": "기간 내 신청하지 않으면 범칙금 부과 또는 출국 조치 등 불이익을 받을 수 있습니다.",
       "status": "unverified",
       "evidence": null,
@@ -62,7 +62,7 @@
     {
       "fact_id": "f6",
       "kind": "contact",
-      "text": "If you have questions, the letter gives this contact: 외국인종합안내센터 (Foreigner Information Center), ☎ 1345.",
+      "text": "If you have questions, you can call 외국인종합안내센터 (Foreigner Information Center) on ☎ 1345.",
       "original_ko": "문의: 외국인종합안내센터 ☎ 1345",
       "status": "unverified",
       "evidence": null,
