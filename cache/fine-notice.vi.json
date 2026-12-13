@@ -3,7 +3,7 @@
   "doc_type": "fine",
   "issuer": "인천출입국·외국인청",
   "title_ko": "과태료 부과 사전통지서",
-  "summary": "Đây là thông báo trước về việc phạt hành chính (과태료 부과 사전통지서) của 인천출입국·외국인청 (Cục Xuất nhập cảnh và người nước ngoài Incheon) do không khai báo thay đổi đăng ký người nước ngoài. Việc quan trọng nhất là gửi ý kiến hoặc nộp phạt trước hạn 2027. 1. 8. nếu bạn muốn được giảm 20%.",
+  "summary": "Đây là thông báo trước về việc phạt hành chính (과태료 부과 사전통지서) do 인천출입국·외국인청 (Cục Xuất nhập cảnh và Người nước ngoài Incheon) gửi vì không khai báo thay đổi đăng ký người nước ngoài. Việc quan trọng nhất là xem số tiền phạt 100,000원 và gửi ý kiến hoặc nộp phạt trước ngày 2027. 1. 8.",
   "deadline": "2027-01-08",
   "days_left": 26,
   "amount_krw": 100000,
@@ -11,8 +11,8 @@
     {
       "fact_id": "f1",
       "kind": "issuer",
-      "text": "Thư này do 인천출입국·외국인청 (Cục Xuất nhập cảnh và người nước ngoài Incheon) gửi.",
-      "original_ko": "인천출입국·외국인청",
+      "text": "Thư này do 인천출입국·외국인청장 (Cục trưởng Cục Xuất nhập cảnh và Người nước ngoài Incheon) gửi.",
+      "original_ko": "인천출입국·외국인청장",
       "status": "unverified",
       "evidence": null,
       "quote_rejected": false
@@ -20,22 +20,22 @@
     {
       "fact_id": "f2",
       "kind": "other",
-      "text": "Thư nói bạn vi phạm nghĩa vụ khai báo thay đổi thông tin đăng ký người nước ngoài: sau khi được cấp lại hộ chiếu, bạn không khai báo trong vòng 15 ngày. Luật phù hợp với nội dung thư: người nước ngoài đã đăng ký phải khai báo thay đổi số hộ chiếu, ngày cấp và thời hạn trong vòng 15 ngày.",
+      "text": "Thư nói bạn vi phạm nghĩa vụ khai báo thay đổi thông tin đăng ký người nước ngoài: sau khi được cấp lại hộ chiếu, bạn đã không khai báo trong vòng 15 ngày. Luật cũng quy định như vậy, nên nội dung thư phù hợp với luật. Hãy kiểm tra xem thông tin này có đúng với trường hợp của bạn không.",
       "original_ko": "위반내용: 외국인등록사항 변경신고 의무 위반 (여권 재발급 후 15일 이내 미신고)",
       "status": "verified",
       "evidence": {
         "source_title": "출입국관리법 제35조(외국인등록사항의 변경신고)",
         "source_url": "https://www.law.go.kr/법령/출입국관리법",
         "checked_at": "2026-12-13",
-        "quote_ko": "제35조(외국인등록사항의 변경신고) 제31조에 따라 등록을 한 외국인은 다음 각 호의 어느 하나에 해당하는 사항이 변경되었을 때에는 대통령령으로 정하는 바에 따라 15일 이내에 체류지 관할 지방출입국ㆍ외국인관서의 장에게 외국인등록사항 변경신고를 하여야 한다. … 2. 여권의 번호, 발급일자 및 유효기간",
-        "quote_translation": "Điều 35 (Khai báo thay đổi thông tin đăng ký người nước ngoài): Người nước ngoài đã đăng ký theo Điều 31, khi có một trong các thay đổi sau đây thì phải khai báo thay đổi thông tin đăng ký người nước ngoài với người đứng đầu cơ quan xuất nhập cảnh và người nước ngoài địa phương có thẩm quyền đối với nơi cư trú trong vòng 15 ngày, theo quy định của Sắc lệnh Tổng thống. … 2. Số hộ chiếu, ngày cấp và thời hạn hiệu lực."
+        "quote_ko": "제31조에 따라 등록을 한 외국인은 다음 각 호의 어느 하나에 해당하는 사항이 변경되었을 때에는 대통령령으로 정하는 바에 따라 15일 이내에 체류지 관할 지방출입국ㆍ외국인관서의 장에게 외국인등록사항 변경신고를 하여야 한다. … 2. 여권의 번호, 발급일자 및 유효기간",
+        "quote_translation": "Người nước ngoài đã đăng ký theo Điều 31, khi có thay đổi ở một trong các mục sau thì phải khai báo thay đổi thông tin đăng ký người nước ngoài với người đứng đầu cơ quan xuất nhập cảnh và người nước ngoài địa phương có thẩm quyền nơi cư trú trong vòng 15 ngày, theo quy định của Sắc lệnh Tổng thống. … 2. Số hộ chiếu, ngày cấp và thời hạn hiệu lực"
       },
       "quote_rejected": false
     },
     {
       "fact_id": "f3",
       "kind": "amount",
-      "text": "Số tiền phạt ghi trong thư là 100,000원.",
+      "text": "Số tiền phạt hành chính (과태료) ghi trong thư là 100,000원.",
       "original_ko": "과태료 금액: 100,000원",
       "status": "unverified",
       "evidence": null,
@@ -44,7 +44,7 @@
     {
       "fact_id": "f4",
       "kind": "deadline",
-      "text": "Bạn có thể gửi ý kiến đến hết ngày 2027. 1. 8. Luật phù hợp với thư: trong thời hạn này bạn có thể trình bày ý kiến hoặc nộp tài liệu cần thiết.",
+      "text": "Bạn có thể gửi ý kiến của mình đến hết ngày 2027. 1. 8. Luật cũng cho phép người bị phạt trình bày ý kiến hoặc nộp tài liệu cần thiết trong thời hạn này, nên nội dung thư phù hợp với luật.",
       "original_ko": "의견제출 기한: 2027. 1. 8. 까지 의견을 제출할 수 있습니다.",
       "status": "verified",
       "evidence": {
@@ -52,44 +52,44 @@
         "source_url": "https://www.law.go.kr/법령/질서위반행위규제법",
         "checked_at": "2026-12-13",
         "quote_ko": "② 당사자는 의견 제출 기한 이내에 대통령령으로 정하는 방법에 따라 행정청에 의견을 진술하거나 필요한 자료를 제출할 수 있다.",
-        "quote_translation": "② Đương sự có thể trình bày ý kiến hoặc nộp tài liệu cần thiết cho cơ quan hành chính trong thời hạn nộp ý kiến, theo phương pháp do Sắc lệnh Tổng thống quy định."
+        "quote_translation": "② Đương sự có thể trình bày ý kiến hoặc nộp tài liệu cần thiết cho cơ quan hành chính trong thời hạn nộp ý kiến, theo phương pháp quy định trong Sắc lệnh Tổng thống."
       },
       "quote_rejected": false
     },
     {
       "fact_id": "f5",
       "kind": "action",
-      "text": "Thư nói nếu bạn tự nguyện nộp phạt trong thời hạn nộp ý kiến thì có thể được giảm 20% tiền phạt. Luật phù hợp với thư: mức giảm tối đa trong phạm vi 20% số tiền phạt.",
+      "text": "Thư nói nếu bạn tự nguyện nộp phạt trong thời hạn nộp ý kiến thì có thể được giảm 20% số tiền phạt. Luật cũng quy định mức giảm trong phạm vi 20% số tiền phạt, nên nội dung thư phù hợp với luật.",
       "original_ko": "의견제출 기한 내에 자진 납부하면 과태료의 20퍼센트를 감경받을 수 있습니다.",
       "status": "verified",
       "evidence": {
         "source_title": "질서위반행위규제법 시행령 제5조(자진납부자에 대한 과태료 감경)",
         "source_url": "https://www.law.go.kr/법령/질서위반행위규제법시행령",
         "checked_at": "2026-12-13",
-        "quote_ko": "제5조(자진납부자에 대한 과태료 감경) 법 제18조제1항에 따라 자진납부하는 경우 감경할 수 있는 금액은 부과될 과태료의 100분의 20의 범위 이내로 한다.",
-        "quote_translation": "Điều 5 (Giảm tiền phạt cho người tự nguyện nộp): Khi tự nguyện nộp theo Điều 18 khoản 1 của Luật, số tiền có thể giảm nằm trong phạm vi 20/100 của số tiền phạt sẽ bị áp dụng."
+        "quote_ko": "법 제18조제1항에 따라 자진납부하는 경우 감경할 수 있는 금액은 부과될 과태료의 100분의 20의 범위 이내로 한다.",
+        "quote_translation": "Khi tự nguyện nộp phạt theo Điều 18 khoản 1 của Luật, số tiền có thể được giảm nằm trong phạm vi 20/100 số tiền phạt sẽ bị áp dụng."
       },
       "quote_rejected": false
     },
     {
       "fact_id": "f6",
       "kind": "consequence",
-      "text": "Thư nói nếu không nộp trong hạn thì sẽ bị tính thêm tiền phụ thu (가산금), và nếu chậm nộp thì có thể bị cưỡng chế thu. Luật phù hợp với thư về việc tính phụ thu 3% trên khoản phạt còn nợ.",
+      "text": "Thư nói nếu không nộp trong thời hạn thì sẽ bị tính thêm tiền phạt chậm nộp (가산금), và nếu vẫn chậm nộp thì có thể bị cưỡng chế thu. Luật cũng quy định cơ quan hành chính sẽ thu theo cách xử lý truy thu thuế quốc gia hoặc thuế địa phương, nên nội dung thư phù hợp với luật.",
       "original_ko": "기한 내 납부하지 않으면 가산금이 부과되고 체납 시 강제징수될 수 있습니다.",
       "status": "verified",
       "evidence": {
         "source_title": "질서위반행위규제법 제24조(가산금 징수 및 체납처분 등)",
         "source_url": "https://www.law.go.kr/법령/질서위반행위규제법",
         "checked_at": "2026-12-13",
-        "quote_ko": "제24조(가산금 징수 및 체납처분 등) ① 행정청은 당사자가 납부기한까지 과태료를 납부하지 아니한 때에는 납부기한을 경과한 날부터 체납된 과태료에 대하여 100분의 3에 상당하는 가산금을 징수한다.",
-        "quote_translation": "Điều 24 (Thu phụ thu và xử lý truy thu nợ quá hạn, v.v.) ① Khi đương sự không nộp tiền phạt đến hạn nộp, cơ quan hành chính thu khoản phụ thu tương đương 3/100 trên khoản tiền phạt còn nợ, kể từ ngày quá hạn nộp."
+        "quote_ko": "③ 행정청은 당사자가 제20조제1항에 따른 기한 이내에 이의를 제기하지 아니하고 제1항에 따른 가산금을 납부하지 아니한 때에는 국세 또는 지방세 체납처분의 예에 따라 징수한다.",
+        "quote_translation": "③ Nếu đương sự không khiếu nại trong thời hạn theo Điều 20 khoản 1 và không nộp khoản tiền phạt chậm nộp (가산금) theo khoản 1, thì cơ quan hành chính sẽ thu theo cách xử lý truy thu thuế quốc gia hoặc thuế địa phương."
       },
       "quote_rejected": false
     },
     {
       "fact_id": "f7",
       "kind": "contact",
-      "text": "Nếu có thắc mắc, hãy gọi 인천출입국·외국인청 (Cục Xuất nhập cảnh và người nước ngoài Incheon) theo số ☎ 1345.",
+      "text": "Nếu có thắc mắc, bạn có thể gọi 인천출입국·외국인청 (Cục Xuất nhập cảnh và Người nước ngoài Incheon) theo số ☎ 1345.",
       "original_ko": "문의: 인천출입국·외국인청 ☎ 1345",
       "status": "unverified",
       "evidence": null,

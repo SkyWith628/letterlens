@@ -3,7 +3,7 @@
   "doc_type": "health_insurance",
   "issuer": "국민건강보험공단",
   "title_ko": "건강보험료 납부 고지서 (지역가입자)",
-  "summary": "This is a health insurance premium bill from 국민건강보험공단 (National Health Insurance Service) for a locally enrolled member. The most important thing to do is pay 152,790 won by 2026. 12. 28.",
+  "summary": "This is a health insurance premium bill from 국민건강보험공단 (National Health Insurance Service) for a locally insured member. The most important thing to do is pay 152,790 won by 2026. 12. 28.",
   "deadline": "2026-12-28",
   "days_left": 15,
   "amount_krw": 152790,
@@ -11,7 +11,7 @@
     {
       "fact_id": "f1",
       "kind": "issuer",
-      "text": "This letter comes from 국민건강보험공단 (National Health Insurance Service).",
+      "text": "The letter comes from 국민건강보험공단 (National Health Insurance Service).",
       "original_ko": "국민건강보험공단",
       "status": "unverified",
       "evidence": null,
@@ -29,7 +29,7 @@
     {
       "fact_id": "f3",
       "kind": "deadline",
-      "text": "The letter asks you to pay by 2026. 12. 28. Make sure your payment is made on or before that date.",
+      "text": "The letter asks you to pay by 2026. 12. 28. Make sure your payment is made by that date.",
       "original_ko": "납부기한: 2026. 12. 28. 까지 납부하시기 바랍니다.",
       "status": "unverified",
       "evidence": null,
@@ -38,22 +38,22 @@
     {
       "fact_id": "f4",
       "kind": "consequence",
-      "text": "The letter says that if you do not pay by the due date, a late fee (연체금) will be added. Korean law says the same: the Service collects a late fee for each day that passes after the due date. The letter and the law agree.",
+      "text": "The letter says that if you do not pay by the due date, a late fee (연체금) will be added. The law passage given here agrees with this: it says the Service collects a late fee for each day that passes after the due date.",
       "original_ko": "납부기한까지 납부하지 않으면 연체금이 가산됩니다.",
       "status": "verified",
       "evidence": {
         "source_title": "국민건강보험법 제80조(연체금)",
         "source_url": "https://www.law.go.kr/법령/국민건강보험법",
         "checked_at": "2026-12-13",
-        "quote_ko": "공단은 보험료등의 납부의무자가 납부기한까지 보험료등을 내지 아니하면 그 납부기한이 지난 날부터 매 1일이 경과할 때마다 다음 각 호에 해당하는 연체금을 징수한다.",
-        "quote_translation": "The Service shall collect a late fee, as set out in each of the following items, for every day that passes from the day after the due date, if a person obliged to pay premiums and similar charges does not pay them by the due date."
+        "quote_ko": "제80조(연체금) ① 공단은 보험료등의 납부의무자가 납부기한까지 보험료등을 내지 아니하면 그 납부기한이 지난 날부터 매 1일이 경과할 때마다 다음 각 호에 해당하는 연체금을 징수한다.",
+        "quote_translation": "Article 80 (Late fees) ① If a person obliged to pay insurance premiums and similar charges does not pay them by the due date, the Service shall collect a late fee, as set out in each of the following items, for every day that passes from the day after the due date."
       },
       "quote_rejected": false
     },
     {
       "fact_id": "f5",
       "kind": "consequence",
-      "text": "The letter says that if you do not pay your premium, permission to stay in Korea, such as an extension of your stay period, may be restricted. Keep this in mind when deciding when to pay.",
+      "text": "The letter says that if premiums are unpaid, permission to stay in Korea, such as an extension of your stay period, may be restricted. This is what the letter says about unpaid premiums.",
       "original_ko": "보험료를 체납하면 체류기간 연장 등 체류허가가 제한될 수 있습니다.",
       "status": "unverified",
       "evidence": null,
@@ -62,7 +62,7 @@
     {
       "fact_id": "f6",
       "kind": "action",
-      "text": "You can pay by virtual account (가상계좌), at a bank counter, at a convenience store, or in the The건강보험 app.",
+      "text": "You can pay by virtual account (가상계좌), at a bank counter, at a convenience store, or in the The건강보험 app. Choose whichever is easiest for you.",
       "original_ko": "가상계좌, 은행 창구, 편의점 또는 The건강보험 앱에서 납부할 수 있습니다.",
       "status": "unverified",
       "evidence": null,
