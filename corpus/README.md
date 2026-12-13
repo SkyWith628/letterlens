@@ -20,6 +20,7 @@ What is here now (checked 2026-12-13, all from law.go.kr, the National Law Infor
 - Immigration Act: articles 17, 25, 31, 33, 35, 36, 46, 94, 98, 100, 102, and article 72 of its enforcement rule (fees)
 - National Health Insurance Act: articles 78, 80, 81, 109
 - Act on the Regulation of Violations of Public Order: articles 16, 18, 20, 24, and article 5 of its enforcement decree
+- Act on the Collection of Insurance Premiums for Employment Insurance and Industrial Accident Compensation Insurance: articles 16-7, 25, 27, 28 (added after a real employment insurance notice was matched to the health insurance act by mistake)
 
 One file per article, so every quote points at one article. The wording is the published text with
 two cuts: the amendment-history tags ("<개정 ...>", "<신설 ...>") are removed, and for long lists only

@@ -54,7 +54,7 @@ def test_empty_corpus_marks_everything_unverified(sample_text, tmp_path):
 class InventingLLM(FakeLLM):
     """A model that claims support with a quote that is not in the passage."""
 
-    def verify(self, fact: Fact, passages: list[Passage]) -> Verification:
+    def verify(self, fact: Fact, passages: list[Passage], letter_title: str = "") -> Verification:
         return Verification(
             fact_id=fact.id, verdict="supported", passage_id=passages[0].id,
             quote_ko="법에 따라 반드시 그렇게 하여야 한다고 명시되어 있습니다.",

@@ -107,7 +107,7 @@ def build_graph(llm: LLM, retriever: Retriever):
             if not candidates:
                 results[fact.id] = Verification(fact_id=fact.id, verdict="not_found")
                 continue
-            verdict = llm.verify(fact, candidates)
+            verdict = llm.verify(fact, candidates, state["facts"].title_ko)
             verdict.fact_id = fact.id
             passage = next((p for p in candidates if p.id == verdict.passage_id), None)
             # The guard: no passage, or a quote that is not in it, means not verified.

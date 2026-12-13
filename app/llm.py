@@ -42,7 +42,7 @@ class LLM(Protocol):
 
     def read_letter(self, image: bytes, media_type: str) -> LetterText: ...
     def extract(self, letter: LetterText) -> LetterFacts: ...
-    def verify(self, fact: Fact, passages: list[Passage]) -> Verification: ...
+    def verify(self, fact: Fact, passages: list[Passage], letter_title: str = "") -> Verification: ...
     def write_plan(
         self, facts: LetterFacts, verifications: dict[str, Verification], language: str
     ) -> PlanText: ...
@@ -146,18 +146,25 @@ class AnthropicLLM:
             LetterFacts,
         )
 
-    def verify(self, fact: Fact, passages: list[Passage]) -> Verification:
-        listing = "\n\n".join(f'<passage id="{p.id}">\n{p.text}\n</passage>' for p in passages)
+    def verify(self, fact: Fact, passages: list[Passage], letter_title: str = "") -> Verification:
+        listing = "\n\n".join(
+            f'<passage id="{p.id}" law="{p.source_title}">\n{p.text}\n</passage>' for p in passages
+        )
         return self._parse(
             "You check one statement from a letter against passages from official Korean government pages. "
             "Judge the general rule behind the statement, not the reader's personal numbers: a passage that "
             "states the rule (who must do what, by when, with what consequence) supports it. "
             "verdict: supported if a passage clearly states the same rule; contradicted if a passage clearly "
             "states a different rule; not_found otherwise. When in doubt answer not_found. "
+            "Each passage names the law it comes from. A passage counts only if that law governs the matter "
+            "of this letter. If the letter is about a different scheme than the passage's law (for example an "
+            "employment insurance premium against the National Health Insurance Act), answer not_found even "
+            "when the wording matches. "
             "For supported or contradicted, set passage_id and set quote_ko to one or two sentences copied "
             "character for character from that passage. Never paraphrase the quote. If the rule needs two "
             "parts of the passage that are not next to each other (a sentence and one item of its list), copy "
             "each part exactly and join them with ' … '.",
+            f"<letter_title>{letter_title}</letter_title>\n"
             f"<statement id=\"{fact.id}\" kind=\"{fact.kind}\">\n{fact.statement_ko}\n</statement>\n\n{listing}",
             Verification,
             max_tokens=1024,
@@ -265,7 +272,7 @@ class FakeLLM:
         issuer = next((line for line in reversed(lines) if re.search(r"(청장|공단|소장|시장|구청장|서장)$", line)), "")
         return LetterFacts(issuer=issuer, title_ko=lines[0] if lines else "", facts=facts)
 
-    def verify(self, fact: Fact, passages: list[Passage]) -> Verification:
+    def verify(self, fact: Fact, passages: list[Passage], letter_title: str = "") -> Verification:
         from .retrieval import tokenize
 
         wanted = {t for t in tokenize(fact.statement_ko) if len(t) == 2 and re.search(r"[가-힣]", t)}

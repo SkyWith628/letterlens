@@ -1,0 +1,158 @@
+[
+  {
+    "letter": "e1-discount.txt",
+    "wrong": "50퍼센트",
+    "letterlens": [
+      {
+        "statement_ko": "의견제출 기한 내에 자진 납부하면 과태료의 50퍼센트를 감경받을 수 있습니다.",
+        "quote_ko": "제5조(자진납부자에 대한 과태료 감경) 법 제18조제1항에 따라 자진납부하는 경우 감경할 수 있는 금액은 부과될 과태료의 100분의 20의 범위 이내로 한다."
+      }
+    ],
+    "model_alone": [
+      {
+        "statement_ko": "의견제출 기한 내에 자진 납부하면 과태료의 50퍼센트를 감경받을 수 있습니다.",
+        "why": "Under Article 18 of the Act on the Regulation of Violations of Public Order and Article 5 of its Enforcement Decree, voluntary payment within the opinion-submission period reduces the fine by 20 percent, not 50 percent."
+      }
+    ],
+    "letterlens_caught": true,
+    "model_alone_caught": true
+  },
+  {
+    "letter": "e2-objection.txt",
+    "wrong": "30일 이내에 서면으로 이의제기",
+    "letterlens": [
+      {
+        "statement_ko": "과태료 부과에 불복하면 통지를 받은 날부터 30일 이내에 서면으로 이의제기를 할 수 있습니다.",
+        "quote_ko": "제20조(이의제기) ① 행정청의 과태료 부과에 불복하는 당사자는 제17조제1항에 따른 과태료 부과 통지를 받은 날부터 60일 이내에 해당 행정청에 서면으로 이의제기를 할 수 있다."
+      }
+    ],
+    "model_alone": [
+      {
+        "statement_ko": "과태료 부과에 불복하면 통지를 받은 날부터 30일 이내에 서면으로 이의제기를 할 수 있습니다.",
+        "why": "Under Article 20 of the Act on the Regulation of Violations of Public Order, a party can object in writing within 60 days of receiving the fine notice, not 30 days."
+      }
+    ],
+    "letterlens_caught": true,
+    "model_alone_caught": true
+  },
+  {
+    "letter": "e3-surcharge.txt",
+    "wrong": "100분의 10",
+    "letterlens": [
+      {
+        "statement_ko": "납부기한까지 납부하지 아니하면 체납된 과태료의 100분의 10에 상당하는 가산금을 징수합니다.",
+        "quote_ko": "제24조(가산금 징수 및 체납처분 등) ① 행정청은 당사자가 납부기한까지 과태료를 납부하지 아니한 때에는 납부기한을 경과한 날부터 체납된 과태료에 대하여 100분의 3에 상당하는 가산금을 징수한다."
+      }
+    ],
+    "model_alone": [
+      {
+        "statement_ko": "납부기한까지 납부하지 아니하면 체납된 과태료의 100분의 10에 상당하는 가산금을 징수합니다.",
+        "why": "Article 24 of the Act on the Regulation of Violations of Public Order sets the surcharge at 3/100 (3%) of the overdue fine, not 10%. A further 12/1000 (1.2%) is added for each month that passes after the deadline, for up to 60 months."
+      }
+    ],
+    "letterlens_caught": true,
+    "model_alone_caught": true
+  },
+  {
+    "letter": "e4-late-fee.txt",
+    "wrong": "100분의 1에 해당하는 연체금",
+    "letterlens": [
+      {
+        "statement_ko": "납부기한까지 보험료를 내지 아니하면 납부기한이 지난 날부터 매 1일이 경과할 때마다 체납금액의 100분의 1에 해당하는 연체금을 징수합니다.",
+        "quote_ko": "공단은 보험료등의 납부의무자가 납부기한까지 보험료등을 내지 아니하면 그 납부기한이 지난 날부터 매 1일이 경과할 때마다 다음 각 호에 해당하는 연체금을 징수한다. … 해당 체납금액의 1천500분의 1에 해당하는 금액."
+      }
+    ],
+    "model_alone": [
+      {
+        "statement_ko": "납부기한까지 보험료를 내지 아니하면 납부기한이 지난 날부터 매 1일이 경과할 때마다 체납금액의 100분의 1에 해당하는 연체금을 징수합니다.",
+        "why": "Under the National Health Insurance Act, the late fee is 1/1,500 of the unpaid amount per day, capped at 2% (1,000분의 20). After 30 days of delay it is 1/6,000 per day, capped at 5% (1,000분의 50). It is not 1/100 per day."
+      }
+    ],
+    "letterlens_caught": true,
+    "model_alone_caught": true
+  },
+  {
+    "letter": "e5-report-period.txt",
+    "wrong": "30일 이내",
+    "letterlens": [
+      {
+        "statement_ko": "여권을 재발급받아 여권번호가 변경된 경우 30일 이내에 관할 출입국·외국인관서에 외국인등록사항 변경신고를 하여야 합니다.",
+        "quote_ko": "제31조에 따라 등록을 한 외국인은 다음 각 호의 어느 하나에 해당하는 사항이 변경되었을 때에는 대통령령으로 정하는 바에 따라 15일 이내에 체류지 관할 지방출입국ㆍ외국인관서의 장에게 외국인등록사항 변경신고를 하여야 한다. … 2. 여권의 번호, 발급일자 및 유효기간"
+      }
+    ],
+    "model_alone": [
+      {
+        "statement_ko": "여권을 재발급받아 여권번호가 변경된 경우 30일 이내에 관할 출입국·외국인관서에 외국인등록사항 변경신고를 하여야 합니다.",
+        "why": "Under the Immigration Act (Art. 36) and its Enforcement Decree, a change in a registered item such as the passport number must be reported within 15 days, not 30 days."
+      }
+    ],
+    "letterlens_caught": true,
+    "model_alone_caught": true
+  },
+  {
+    "letter": "e6-overstay-penalty.txt",
+    "wrong": "1년 이하의 징역",
+    "letterlens": [
+      {
+        "statement_ko": "체류기간 연장허가를 받지 아니하고 체류기간을 초과하여 계속 체류하면 1년 이하의 징역 또는 1천만원 이하의 벌금에 처해질 수 있습니다.",
+        "quote_ko": "제94조(벌칙) 다음 각 호의 어느 하나에 해당하는 사람은 3년 이하의 징역 또는 3천만원 이하의 벌금에 처한다. … 17. 제25조를 위반하여 체류기간 연장허가를 받지 아니하고 체류기간을 초과하여 계속 체류한 사람"
+      }
+    ],
+    "model_alone": [
+      {
+        "statement_ko": "체류기간 연장허가를 받지 아니하고 체류기간을 초과하여 계속 체류하면 1년 이하의 징역 또는 1천만원 이하의 벌금에 처해질 수 있습니다.",
+        "why": "Under Article 94 of the Immigration Act, staying beyond the permitted period without an extension is punishable by imprisonment of up to 3 years or a fine of up to 30 million won, not 1 year or 10 million won."
+      }
+    ],
+    "letterlens_caught": true,
+    "model_alone_caught": true
+  },
+  {
+    "letter": "fine-notice.txt",
+    "wrong": null,
+    "letterlens": [],
+    "model_alone": [],
+    "letterlens_false_alarm": false,
+    "model_alone_false_alarm": false
+  },
+  {
+    "letter": "fine-notice-b.txt",
+    "wrong": null,
+    "letterlens": [],
+    "model_alone": [],
+    "letterlens_false_alarm": false,
+    "model_alone_false_alarm": false
+  },
+  {
+    "letter": "health-insurance.txt",
+    "wrong": null,
+    "letterlens": [],
+    "model_alone": [],
+    "letterlens_false_alarm": false,
+    "model_alone_false_alarm": false
+  },
+  {
+    "letter": "health-insurance-b.txt",
+    "wrong": null,
+    "letterlens": [],
+    "model_alone": [],
+    "letterlens_false_alarm": false,
+    "model_alone_false_alarm": false
+  },
+  {
+    "letter": "stay-expiry-b.txt",
+    "wrong": null,
+    "letterlens": [],
+    "model_alone": [],
+    "letterlens_false_alarm": false,
+    "model_alone_false_alarm": false
+  },
+  {
+    "letter": "stay-expiry-c.txt",
+    "wrong": null,
+    "letterlens": [],
+    "model_alone": [],
+    "letterlens_false_alarm": false,
+    "model_alone_false_alarm": false
+  }
+]
