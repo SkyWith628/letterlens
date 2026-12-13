@@ -12,7 +12,31 @@ Built for **SLAY HACKS 2026** (https://slayy-hacks.devpost.com/).
 
 More screens: [verified rule with the law open](docs/screenshots/verified-official-text.png), [not verified](docs/screenshots/not-verified.png), [phone view in Vietnamese and Chinese](docs/screenshots/phone-vietnamese-chinese.png).
 
-> Evidence: 21 articles of Korean law (43 passages). On 15 made-up letters with a live model: letter facts 44 of 45, quotes matching the source 30 of 30, rule statements confirmed 22 of 31, conflict calls 15 of 15.
+> Evidence: 25 articles of Korean law (50 passages). On 15 made-up letters with a live model (Dec 13, 2026): letter facts 44 of 45, rule statements confirmed 21 of 31, conflict calls 15 of 15.
+
+## What the tests showed
+
+| Test | Result |
+|---|---|
+| 15 fictional letters: type, deadline, amount | 44 of 45 |
+| Rule statements confirmed against the law | 21 of 31 (the other 10 are shown as Not verified) |
+| Letters where the conflict check gave the expected result | 15 of 15 |
+| 6 letters with one wrong rule each: LetterLens | 6 caught, each with the sentence of law; 0 false alarms on 6 correct letters |
+| The same 6 letters, same model, no sources | 6 caught, 0 false alarms, 1 wrong article number, no source to open |
+| A real bill (phone photo, details masked) | read in 64 s; deadline and amount right; 7 of 13 points confirmed |
+
+Two things these numbers say plainly.
+
+- The model alone spots a wrong rule as often as LetterLens does. What LetterLens adds is the sentence
+  itself, checked by code to exist in the source, with a link. `eval/results/baseline.json` has every answer.
+- The real bill found a bug. It is an employment insurance bill, and the first run marked four points
+  Verified with sentences from the National Health Insurance Act: real quotes, wrong law. The verify step
+  now sees which law each passage comes from and refuses a law that does not govern the letter, and the
+  premium collection act was added to the corpus. Of the seven confirmed points, two are the reminder's
+  own due date matched to the general due-date rule, which is a weak match.
+
+Labels can differ between runs of the same letter, because the model's judgement is not fixed.
+`python -m eval.run_eval` and `python -m eval.compare_baseline` reproduce the tables and print cost.
 
 ## What it does
 
