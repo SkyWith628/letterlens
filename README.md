@@ -1,14 +1,13 @@
 # LetterLens
 
-**Live demo:** https://letterlens-2yxx.onrender.com (free host, the first visit after a quiet spell takes about a minute to wake)
+**Live demo:** https://letterlens-2yxx.onrender.com (free host: after an idle spell the server takes about a minute to wake)
 
 Got a letter in Korean? Take a photo. LetterLens tells a foreign resident of Korea what the letter
-asks for, by when and how much, in their own language, and shows the official page each point comes from.
+asks for, the deadline and the amount, in their own language, and shows the sentence of Korean law each rule comes from.
 Points it cannot find in an official source are marked **Not verified** instead of being stated as fact.
 
 Built for **SLAY HACKS 2026** (https://slayy-hacks.devpost.com/).
 
-> Status: work in progress. The pipeline, API, UI and tests run end to end in demo mode.
 > Evidence: 21 articles of Korean law (43 passages). On 15 made-up letters with a live model: letter facts 44 of 45, quotes matching the source 30 of 30, rule statements confirmed 22 of 31, conflict calls 15 of 15.
 
 ## What it does
@@ -16,7 +15,7 @@ Built for **SLAY HACKS 2026** (https://slayy-hacks.devpost.com/).
 1. You upload a photo of a notice (stay-period expiry, health insurance bill, fine notice).
 2. It shows a D-day card: what, by when, how much, who sent it.
 3. It lists each point in English, Vietnamese or Chinese.
-4. Each point is checked against snapshots of official government pages. A point is **Verified** only
+4. Each point is checked against the text of Korean law copied from law.go.kr. A point is **Verified** only
    when a sentence quoted word for word from one of those pages supports it. You can open the sentence and its source.
 
 ## How it works
@@ -28,11 +27,11 @@ photo ─► read ─► extract ─► retrieve ─► verify ─► plan ─�
 ```
 
 - **LangGraph** runs the five steps (`app/graph.py`).
-- **Claude** (Anthropic API) reads the image, extracts typed facts, judges each fact against retrieved
+- **Claude Sonnet 5.5** (Anthropic API) reads the image, extracts typed facts, judges each fact against retrieved
   passages and writes the plan. Every call returns a Pydantic model through structured outputs (`app/llm.py`).
 - **The verified label is set by code, not by the model.** If the quote the model gives is not found
   word for word in the cited passage, the point is downgraded to Not verified (`quote_is_verbatim`).
-- **Corpus**: `corpus/` holds snapshots of official pages with their URL and the date they were checked.
+- **Corpus**: `corpus/` holds articles of law from law.go.kr with their URL and the date they were checked.
 
 ## Run it
 
