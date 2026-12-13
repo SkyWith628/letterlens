@@ -85,7 +85,9 @@ class AnthropicLLM:
     def __init__(self, model: str | None = None) -> None:
         from anthropic import Anthropic
 
-        self._client = Anthropic()
+        # A key pasted into a host dashboard often carries a stray newline or quotes,
+        # which the HTTP layer rejects as an illegal header.
+        self._client = Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"].strip().strip("'\""))
         self.model = model or os.environ.get("LETTERLENS_MODEL", "claude-sonnet-5-5")
         self.usage = Usage()
 

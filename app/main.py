@@ -10,12 +10,14 @@ Two things keep a public demo cheap:
 from __future__ import annotations
 
 import json
+import logging
 import os
 import threading
 from datetime import date, datetime
 from pathlib import Path
 from typing import Optional
 
+import anthropic
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -60,6 +62,8 @@ def take_live_slot() -> bool:
             return False
         _quota["used"] += 1
         return True
+
+logger = logging.getLogger("letterlens")
 
 app = FastAPI(title="LetterLens", docs_url=None, redoc_url=None)
 _retriever = Retriever.from_dir(CORPUS_DIR)
@@ -120,6 +124,11 @@ async def analyze_letter(
         )
     except UnsupportedInFakeMode as error:
         raise HTTPException(503, str(error)) from error
+    except anthropic.APIError as error:
+        logger.exception("model call failed")
+        raise HTTPException(
+            502, "The model service could not be reached just now. The sample letters still work; please try again shortly."
+        ) from error
 
 
 @app.get("/samples/{name}.png")
