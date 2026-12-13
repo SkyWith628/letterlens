@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LetterLens</title>
+<style>
+  :root { --ink:#1d2430; --soft:#5b6472; --line:#dcd8cf; --paper:#faf8f3; --card:#fff;
+          --ok:#1f7a4d; --okbg:#e6f4ec; --warn:#9a5b00; --warnbg:#fff3d6; --bad:#a32d2d; --badbg:#fde8e6; --accent:#243b6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 64px; }
+  header h1 { font-size: 26px; margin: 12px 0 2px; letter-spacing: -.3px; }
+  header p { margin: 0 0 18px; color: var(--soft); }
+  .mode { display:none; background:var(--warnbg); color:var(--warn); padding:8px 12px; border-radius:8px; font-size:14px; margin-bottom:14px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:16px; }
+  label { font-weight:600; font-size:14px; display:block; margin-bottom:6px; }
+  select, textarea, button, input[type=file] { font: inherit; }
+  select, textarea { width:100%; padding:10px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  textarea { min-height: 96px; resize: vertical; }
+  .drop { border:2px dashed #b9b3a6; border-radius:12px; padding:22px 12px; text-align:center; cursor:pointer; background:#fffdf8; }
+  .drop strong { display:block; font-size:17px; }
+  .drop span { color:var(--soft); font-size:14px; }
+  .samples { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .samples button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 12px; font-size:14px; cursor:pointer; }
+  .go { width:100%; margin-top:12px; padding:13px; border:0; border-radius:10px; background:var(--accent); color:#fff; font-weight:700; font-size:16px; cursor:pointer; }
+  .go:disabled { opacity:.5; cursor:default; }
+  details summary { cursor:pointer; color:var(--soft); font-size:14px; margin-top:12px; }
+  .error { color:var(--bad); background:var(--badbg); padding:10px 12px; border-radius:10px; display:none; }
+  .dday { display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:center; }
+  .dday .num { font-size:38px; font-weight:800; line-height:1; padding:14px 16px; border-radius:12px; background:var(--accent); color:#fff; min-width:108px; text-align:center; }
+  .dday .num.late { background:var(--bad); }
+  .dday .num small { display:block; font-size:12px; font-weight:600; opacity:.85; margin-top:6px; }
+  .dday h2 { margin:0 0 4px; font-size:18px; }
+  .dday p { margin:0; color:var(--soft); font-size:15px; }
+  .facts { display:flex; gap:18px; flex-wrap:wrap; margin-top:12px; font-size:15px; }
+  .facts b { display:block; font-size:12px; color:var(--soft); font-weight:600; text-transform:uppercase; letter-spacing:.5px; }
+  .meter { font-size:14px; color:var(--soft); margin: 4px 2px 10px; }
+  .step { border:1px solid var(--line); border-radius:12px; background:#fff; padding:12px 14px; margin-bottom:10px; }
+  .step .top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+  .badge { flex:none; font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+  .verified { background:var(--okbg); color:var(--ok); } .unverified { background:var(--warnbg); color:var(--warn); } .conflict { background:var(--badbg); color:var(--bad); }
+  .ko { color:var(--soft); font-size:14px; margin-top:6px; }
+  .evidence { margin-top:10px; border-left:3px solid var(--ok); padding:6px 0 6px 12px; font-size:14px; display:none; }
+  .evidence.conflict { border-color:var(--bad); background:none; }
+  .evidence a { color:var(--accent); word-break:break-all; }
+  .step button.more { margin-top:8px; border:0; background:none; color:var(--accent); font-weight:600; padding:0; cursor:pointer; font-size:14px; }
+  .note { font-size:14px; color:var(--warn); margin-top:8px; }
+  .disclaimer { font-size:13px; color:var(--soft); margin-top:16px; }
+  #preview { max-width:100%; max-height:260px; border-radius:8px; margin-top:12px; display:none; border:1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>LetterLens</h1>
+    <p>Got a letter in Korean? Take a photo. See what to do, by when, and where the rule is written.</p>
+  </header>
+  <div class="mode" id="mode">Demo mode: no AI model is attached. Sample letters and pasted text work; steps are not translated.</div>
+
+  <section class="panel">
+    <label for="language">Explain it in</label>
+    <select id="language"><option value="en">English</option><option value="vi">Tiếng Việt</option><option value="zh">中文</option></select>
+
+    <div style="height:14px"></div>
+    <div class="drop" id="drop" role="button" tabindex="0">
+      <strong>Take or choose a photo of the letter</strong>
+      <span>PNG or JPEG, up to 8 MB. The photo is not stored.</span>
+      <input type="file" id="file" accept="image/png,image/jpeg,image/webp" capture="environment" hidden>
+    </div>
+    <img id="preview" alt="Selected letter">
+    <div class="samples" id="samples"></div>
+    <details><summary>Or paste the Korean text</summary><textarea id="text" placeholder="한국어 안내문 내용을 붙여 넣으세요"></textarea></details>
+    <button class="go" id="go" disabled>Explain this letter</button>
+  </section>
+
+  <div class="error" id="error" role="alert"></div>
+  <section id="result" hidden>
+    <div class="panel">
+      <div class="dday">
+        <div class="num" id="dnum"></div>
+        <div><h2 id="title"></h2><p id="summary"></p></div>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
+    <div class="meter" id="meter"></div>
+    <div id="steps"></div>
+    <p class="disclaimer" id="disclaimer"></p>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+let chosen = null; // {file} | {sample}
+
+function refresh() { $("go").disabled = !(chosen || $("text").value.trim()); }
+
+function pick(next, previewUrl) {
+  chosen = next;
+  $("preview").src = previewUrl; $("preview").style.display = "block";
+  refresh();
+}
+
+$("drop").onclick = () => $("file").click();
+$("drop").onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") $("file").click(); };
+$("file").onchange = (e) => { const f = e.target.files[0]; if (f) pick({ file: f }, URL.createObjectURL(f)); };
+$("text").oninput = refresh;
+
+fetch("/api/health").then((r) => r.json()).then((h) => { if (h.mode === "fake") $("mode").style.display = "block"; });
+fetch("/api/samples").then((r) => r.json()).then((list) => {
+  for (const s of list) {
+    const b = el("button", null, "Try: " + s.label);
+    b.onclick = () => pick({ sample: s.id }, "/samples/" + encodeURIComponent(s.id) + ".png");
+    $("samples").append(b);
+  }
+});
+
+$("go").onclick = async () => {
+  const body = new FormData();
+  body.append("language", $("language").value);
+  if (chosen && chosen.file) body.append("file", chosen.file);
+  else if (chosen && chosen.sample) body.append("sample", chosen.sample);
+  else body.append("text", $("text").value);
+  $("go").disabled = true; $("go").textContent = "Reading the letter…";
+  $("error").style.display = "none";
+  try {
+    const res = await fetch("/api/analyze", { method: "POST", body });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "Something went wrong.");
+    render(data);
+  } catch (err) {
+    $("error").textContent = err.message; $("error").style.display = "block"; $("result").hidden = true;
+  } finally {
+    $("go").textContent = "Explain this letter"; refresh();
+  }
+};
+
+const BADGE = { verified: "✓ Verified", unverified: "Not verified", conflict: "Conflicts with official page" };
+
+function render(plan) {
+  const d = $("dnum"); d.textContent = ""; d.className = "num";
+  if (plan.days_left == null) { d.textContent = "—"; d.append(el("small", null, "no deadline found")); }
+  else if (plan.days_left < 0) { d.classList.add("late"); d.textContent = "D+" + (-plan.days_left); d.append(el("small", null, "deadline passed")); }
+  else { d.textContent = "D-" + plan.days_left; d.append(el("small", null, "days left")); }
+  $("title").textContent = plan.title_ko;
+  $("summary").textContent = plan.summary;
+
+  const facts = $("facts"); facts.textContent = "";
+  const add = (k, v) => { if (v) { const box = el("div"); box.append(el("b", null, k), document.createTextNode(v)); facts.append(box); } };
+  add("Deadline", plan.deadline);
+  add("Amount", plan.amount_krw ? plan.amount_krw.toLocaleString("en-US") + " KRW" : null);
+  add("From", plan.issuer);
+
+  $("meter").textContent = plan.verified_count + " of " + plan.total_count + " points confirmed against official pages";
+  const steps = $("steps"); steps.textContent = "";
+  for (const s of plan.steps) {
+    const card = el("div", "step");
+    const top = el("div", "top"); top.append(el("div", null, s.text));
+    if (s.kind !== "contact") top.append(el("span", "badge " + s.status, BADGE[s.status]));
+    card.append(top);
+    if (!s.text.includes(s.original_ko)) card.append(el("div", "ko", s.original_ko));
+    if (s.evidence) {
+      const ev = el("div", "evidence" + (s.status === "conflict" ? " conflict" : ""));
+      ev.append(el("div", null, "“" + s.evidence.quote_ko + "”"));
+      if (s.evidence.quote_translation) ev.append(el("div", "ko", s.evidence.quote_translation));
+      const link = el("a", null, s.evidence.source_title);
+      if (/^https:\/\//.test(s.evidence.source_url)) { link.href = s.evidence.source_url; link.target = "_blank"; link.rel = "noopener noreferrer"; }
+      const src = el("div", "ko"); src.append(link, document.createTextNode(" · checked " + s.evidence.checked_at));
+      ev.append(src);
+      const more = el("button", "more", "Show the official text");
+      more.onclick = () => { const open = ev.style.display === "block"; ev.style.display = open ? "none" : "block"; more.textContent = open ? "Show the official text" : "Hide the official text"; };
+      card.append(more, ev);
+    } else if (s.kind !== "contact") {
+      card.append(el("div", "note", "We could not find this in the official pages we checked. Confirm with the office, or call 1345."));
+    }
+    steps.append(card);
+  }
+  $("disclaimer").textContent = plan.disclaimer;
+  $("result").hidden = false;
+  $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+</script>
+</body>
+</html>
