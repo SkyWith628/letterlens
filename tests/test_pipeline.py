@@ -13,7 +13,20 @@ ROOT = Path(__file__).resolve().parent.parent
 TODAY = date(2026, 12, 13)
 
 
-@pytest.mark.parametrize("name", ["stay-expiry", "health-insurance", "fine-notice"])
+SAMPLE_NAMES = sorted(
+    path.name.removesuffix(".expected.json") for path in (ROOT / "samples").glob("*.expected.json")
+)
+
+
+def test_there_are_fifteen_sample_letters_five_per_type():
+    types = [
+        json.loads((ROOT / "samples" / f"{name}.expected.json").read_text(encoding="utf-8"))["doc_type"]
+        for name in SAMPLE_NAMES
+    ]
+    assert {t: types.count(t) for t in set(types)} == {"stay_expiry": 5, "health_insurance": 5, "fine": 5}
+
+
+@pytest.mark.parametrize("name", SAMPLE_NAMES)
 def test_sample_letters_give_expected_deadline_and_amount(name, retriever, sample_text):
     expected = json.loads((ROOT / "samples" / f"{name}.expected.json").read_text(encoding="utf-8"))
     plan = analyze(FakeLLM(), retriever, text=sample_text(name), today=TODAY)
@@ -89,3 +102,22 @@ def test_sender_and_contact_lines_are_not_counted_as_checkable(retriever, sample
     assert {s.kind for s in plain} == {"issuer", "contact"}
     assert all(s.evidence is None for s in plain)
     assert plan.total_count == len(plan.steps) - len(plain)
+
+
+def test_real_corpus_files_all_carry_a_source_and_load():
+    passages = load_corpus(ROOT / "corpus")
+    files = [p for p in (ROOT / "corpus").glob("*.md") if p.name != "README.md"]
+    assert len(files) >= 19
+    assert {p.id.split("#")[0] for p in passages} == {f.stem for f in files}
+    assert all(p.source_url.startswith("https://www.law.go.kr/") and p.checked_at for p in passages)
+
+
+def test_usage_totals_and_cost_estimate():
+    from app.llm import Usage
+
+    usage = Usage()
+    usage.add(1_000_000, 100_000)
+    usage.add(0, 0)
+    assert (usage.calls, usage.input_tokens, usage.output_tokens) == (2, 1_000_000, 100_000)
+    assert usage.cost_usd("claude-sonnet-5-5") == pytest.approx(3.0)
+    assert usage.cost_usd("some-unknown-model") is None

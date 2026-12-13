@@ -9,6 +9,7 @@ import base64
 import hashlib
 import os
 import re
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
@@ -48,6 +49,35 @@ class LLM(Protocol):
 
 # --------------------------------------------------------------------------- live
 
+# USD per million tokens (input, output), list prices checked 2026-12-13. Used only to print an
+# estimate after a run. A model missing here is reported in tokens without a cost.
+PRICES_PER_MTOK: dict[str, tuple[float, float]] = {
+    "claude-haiku-5-5": (0.10, 0.50),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-opus-5-5": (4.00, 20.00),
+    "claude-fable-5-2": (8.00, 40.00),
+}
+
+
+@dataclass
+class Usage:
+    """Running total of what the model calls in this process have used."""
+
+    calls: int = 0
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+    def add(self, input_tokens: int, output_tokens: int) -> None:
+        self.calls += 1
+        self.input_tokens += input_tokens
+        self.output_tokens += output_tokens
+
+    def cost_usd(self, model: str) -> float | None:
+        price = PRICES_PER_MTOK.get(model)
+        if price is None:
+            return None
+        return (self.input_tokens * price[0] + self.output_tokens * price[1]) / 1_000_000
+
 
 class AnthropicLLM:
     mode = "live"
@@ -56,15 +86,24 @@ class AnthropicLLM:
         from anthropic import Anthropic
 
         self._client = Anthropic()
-        self._model = model or os.environ.get("LETTERLENS_MODEL", "claude-sonnet-5-5")
+        self.model = model or os.environ.get("LETTERLENS_MODEL", "claude-sonnet-5-5")
+        self.usage = Usage()
 
     def _parse(self, system: str, content: list[dict] | str, output_format: type, max_tokens: int = 4096):
         response = self._client.messages.parse(
-            model=self._model,
+            model=self.model,
             max_tokens=max_tokens,
             system=f"{system}\n\n{_GUARD}",
             messages=[{"role": "user", "content": content}],
             output_format=output_format,
+        )
+        used = response.usage
+        # Cached input is counted at the full input rate, so the estimate errs on the high side.
+        self.usage.add(
+            used.input_tokens
+            + (getattr(used, "cache_read_input_tokens", 0) or 0)
+            + (getattr(used, "cache_creation_input_tokens", 0) or 0),
+            used.output_tokens,
         )
         parsed = response.parsed_output
         if parsed is None:
@@ -146,7 +185,7 @@ _DATE = re.compile(r"(20\d{2})\s*[.\-년]\s*(\d{1,2})\s*[.\-월]\s*(\d{1,2})")
 _AMOUNT = re.compile(r"([\d,]{4,})\s*원")
 _KIND_RULES: list[tuple[str, re.Pattern[str]]] = [
     ("contact", re.compile(r"문의|☎|전화|\d{2,4}-\d{3,4}-\d{4}|1345|1577")),
-    ("consequence", re.compile(r"과태료가|가산|연체금|체납|강제|출국|제한|불이익|처분")),
+    ("consequence", re.compile(r"과태료가|가산|연체금|체납|강제|출국|제한|불이익|처분|벌금|징역")),
     ("deadline", re.compile(r"까지|기한|만료일")),
     ("amount", re.compile(r"원")),
     ("action", re.compile(r"하여야|하시기|바랍니다|납부|신청|방문|제출")),

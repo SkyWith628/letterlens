@@ -58,7 +58,8 @@ def main(out_dir: Path) -> None:
             ),
             encoding="utf-8",
         )
-        index.append({"id": letter["id"], "label": letter["label"]})
+        if letter.get("featured"):
+            index.append({"id": letter["id"], "label": letter["label"]})
     (SAMPLES / "index.json").write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
 
 

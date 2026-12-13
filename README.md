@@ -7,7 +7,7 @@ Points it cannot find in an official source are marked **Not verified** instead 
 Built for **SLAY HACKS 2026** (https://slayy-hacks.devpost.com/).
 
 > Status: work in progress. The pipeline, API, UI and tests run end to end in demo mode.
-> The official-page corpus and live model runs are being added.
+> The corpus now holds 19 articles of Korean law (40 passages). Guidance pages and the full live-model evaluation are being added.
 
 ## What it does
 
@@ -45,14 +45,14 @@ uvicorn app.main:app --reload
 ```
 
 Open http://127.0.0.1:8000. Without a key (or with `LETTERLENS_FAKE=1`) the app runs in demo mode:
-the three bundled sample letters and pasted text work through a rule-based pipeline, with no translation.
+the bundled sample letters and pasted text work through a rule-based pipeline, with no translation.
 
 Tests and evaluation:
 
 ```bash
 pip install -r requirements-dev.txt
 python -m pytest -q tests     # no key needed
-python -m eval.run_eval       # extraction accuracy and grounding on the sample letters
+python -m eval.run_eval       # 15 sample letters: extraction, grounding, and with a key, tokens and estimated cost
 ```
 
 ## Responsible AI
