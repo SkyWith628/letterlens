@@ -168,15 +168,23 @@ class AnthropicLLM:
         lines = []
         for fact in facts.facts:
             v = verifications.get(fact.id)
-            quote = f"\n  evidence_quote: {v.quote_ko}" if v and v.quote_ko else ""
-            lines.append(f"- id: {fact.id}\n  kind: {fact.kind}\n  statement: {fact.statement_ko}{quote}")
+            quote = ""
+            if v and v.quote_ko:
+                check = "law_differs" if v.verdict == "contradicted" else "law_agrees"
+                quote = f"\n  check: {check}\n  law_quote: {v.quote_ko}"
+            lines.append(f"- id: {fact.id}\n  kind: {fact.kind}\n  letter_statement: {fact.statement_ko}{quote}")
         return self._parse(
             f"You explain a Korean official letter to a resident of Korea who reads {LANGUAGE_NAMES[language]} "
             "and little Korean. Write in plain, calm language at a secondary-school reading level. "
             "Write one step per fact, with the same id, saying what it means for the reader and what to do. "
             "Keep dates, amounts and phone numbers exactly as given. Keep Korean office names in Korean with "
-            "a short translation in brackets. Where an evidence_quote is given, translate it faithfully as "
-            "quote_translation. Do not add advice, deadlines or consequences that are not in the facts. "
+            "a short translation in brackets. letter_statement is what the letter says. law_quote, where given, "
+            "is a sentence from Korean law and is not part of the letter: never describe it as something the "
+            "letter says or quotes. Translate each law_quote faithfully as quote_translation. "
+            "Where check is law_differs, say in this order what the letter says, what the law says, and that "
+            "the two differ, then tell the reader to confirm with the office before relying on the letter. "
+            "State the difference plainly and do not call it unclear. "
+            "Do not add advice, deadlines or consequences that are not in the facts. "
             "This is not legal advice and you must not present it as such.",
             f"Sender: {facts.issuer}\nTitle: {facts.title_ko}\n\nFacts:\n" + "\n".join(lines),
             PlanText,
